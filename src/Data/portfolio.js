@@ -12,7 +12,7 @@ const es = {
   profile: {
     name: "Hugo López Sanz",
     role: "Desarrollador web",
-    focus: "Inteligencia Artificial y Big Data",
+    focus: "Desarrollo Full Stack",
     location: "Segovia, España",
     age: "22 años",
     degree: "Técnico Superior en Desarrollo de Aplicaciones Web",
@@ -31,7 +31,7 @@ const es = {
   hero: {
     roleConnector: "orientado a",
     intro:
-      "Técnico Superior en Desarrollo de Aplicaciones Web, con base en JavaScript, Java, PHP y SQL. Ahora amplío esa base hacia la Inteligencia Artificial y el Big Data, buscando trabajar donde el desarrollo y los datos se encuentran.",
+      "Técnico Superior en Desarrollo de Aplicaciones Web, con base en JavaScript, Java, PHP y SQL. Ahora amplío esa base hacia el desarrollo Full Stack, construyendo aplicaciones completas de principio a fin.",
     viewProjects: "Ver proyectos",
     contactMe: "Contactar conmigo",
     profileCardLabel: "Ficha de perfil",
@@ -46,11 +46,11 @@ const es = {
   },
   about: {
     kicker: "Sobre mí",
-    title: "Del desarrollo web al trabajo con datos",
+    title: "Del desarrollo web al Full Stack",
     paragraphs: [
       "Tengo 22 años y vivo en Segovia, España. Mi punto de partida es el Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web, donde construí la base con la que trabajo hoy: JavaScript, Java, PHP, SQL y el diseño de bases de datos.",
       "Desde entonces he dedicado tiempo a repasar y modernizar esos conocimientos: entender bien los fundamentos antes de acumular herramientas, y ponerlos en práctica con las tecnologías que se utilizan actualmente en el desarrollo web.",
-      "Esa revisión me llevó a un terreno que me interesa especialmente: la Inteligencia Artificial y el Big Data. Es la dirección en la que quiero crecer, y por eso he orientado mi formación hacia el análisis de datos y los sistemas inteligentes.",
+      "Esa revisión me llevó a un terreno que me interesa especialmente: el desarrollo Full Stack. Es la dirección en la que quiero crecer, y por eso estoy aprendiendo React y Node.js para trabajar tanto en la interfaz como en el servidor.",
       "Mi objetivo ahora es incorporarme a un equipo donde poder aportar mi base de desarrollo, seguir aprendiendo y asumir responsabilidades reales.",
     ],
     pillars: [
@@ -67,14 +67,14 @@ const es = {
       {
         icon: "layers",
         title: "Siguiente paso",
-        text: "Especialización en Inteligencia Artificial y Big Data para trabajar con datos a mayor escala.",
+        text: "Crecer como desarrollador Full Stack, construyendo aplicaciones completas de frontend a backend.",
       },
     ],
   },
   education: {
     kicker: "Formación",
     title: "Mi recorrido académico",
-    lead: "Dos etapas: la base en desarrollo web y la especialización hacia datos e inteligencia artificial.",
+    lead: "Mi base en desarrollo web y mi certificación oficial de inglés.",
     items: [
       {
         title: "Técnico Superior en Desarrollo de Aplicaciones Web",
@@ -95,22 +95,15 @@ const es = {
         ],
       },
       {
-        title: "Curso de Especialización en Inteligencia Artificial y Big Data",
-        subtitle: "Especialización",
-        center: "Instituto Nebrija de Formación Profesional",
-        period: "2026-2027",
-        status: "next",
-        statusText: "En formación",
+        title: "B2 First",
+        subtitle: "Certificación de idiomas",
+        center: "Cambridge English",
+        period: "2026",
+        status: "done",
+        statusText: "Certificado obtenido",
         description:
-          "Especialización orientada al análisis y tratamiento de datos, la inteligencia artificial, el aprendizaje automático y el desarrollo de soluciones basadas en datos.",
-        tags: [
-          "Inteligencia Artificial",
-          "Big Data",
-          "Análisis de datos",
-          "Machine Learning",
-          "Cloud",
-          "Automatización",
-        ],
+          "Certificación oficial de inglés de nivel B2 del Marco Común Europeo de Referencia (MCER), que acredita la capacidad de comunicarse con soltura en contextos profesionales y académicos.",
+        tags: ["Inglés", "B2", "MCER"],
       },
     ],
   },
@@ -131,7 +124,7 @@ const es = {
           { name: "CSS", level: "base" },
           { name: "JavaScript", level: "base" },
           { name: "Responsive Design", level: "base" },
-          { name: "React", level: "learning" },
+          { name: "React", level: "base" },
         ],
       },
       {
@@ -142,19 +135,18 @@ const es = {
           { name: "PHP", level: "base" },
           { name: "SQL", level: "base" },
           { name: "Bases de datos", level: "base" },
-          { name: "Node.js", level: "learning" },
+          { name: "Node.js", level: "base" },
         ],
       },
       {
-        group: "Inteligencia Artificial y Big Data",
-        icon: "spark",
+        group: "Herramientas",
+        icon: "layers",
         items: [
-          { name: "Big Data", level: "learning" },
-          { name: "Machine Learning", level: "learning" },
-          { name: "Análisis de datos", level: "learning" },
-          { name: "Automatización", level: "learning" },
-          { name: "Python", level: "learning" },
-          { name: "Inteligencia Artificial", level: "learning" },
+          { name: "Git", level: "base" },
+          { name: "GitHub", level: "base" },
+          { name: "VS Code", level: "base" },
+          { name: "Inglés B2", level: "base" },
+          { name: "npm", level: "base" },
         ],
       },
     ],
@@ -189,7 +181,7 @@ const es = {
   contact: {
     kicker: "Contacto",
     title: "Hablemos",
-    lead: "Si buscas un perfil junior con base en desarrollo web y ganas de crecer en IA y datos, escríbeme.",
+    lead: "Si buscas un perfil junior con base en desarrollo web y ganas de crecer como Full Stack, escríbeme.",
     labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
     ctaTitle: "¿Trabajamos juntos?",
     ctaText:
@@ -214,7 +206,7 @@ const en = {
   profile: {
     ...es.profile,
     role: "Web Developer",
-    focus: "Artificial Intelligence & Big Data",
+    focus: "Full Stack Development",
     location: "Segovia, Spain",
     age: "22 years old",
     degree: "Higher Technician in Web Application Development",
@@ -233,7 +225,7 @@ const en = {
     ...es.hero,
     roleConnector: "focused on",
     intro:
-      "Higher Technician in Web Application Development, with a foundation in JavaScript, Java, PHP, and SQL. I am now expanding that foundation into Artificial Intelligence and Big Data, seeking to work where development and data meet.",
+      "Higher Technician in Web Application Development, with a foundation in JavaScript, Java, PHP, and SQL. I am now expanding that foundation into Full Stack development, building complete applications from end to end.",
     viewProjects: "View projects",
     contactMe: "Contact me",
     profileCardLabel: "Profile card",
@@ -248,11 +240,11 @@ const en = {
   },
   about: {
     kicker: "About me",
-    title: "From web development to data",
+    title: "From web development to Full Stack",
     paragraphs: [
       "I am 22 years old and live in Segovia, Spain. My starting point was a Higher Vocational Training Diploma in Web Application Development, where I built the foundation I work with today: JavaScript, Java, PHP, SQL, and database design.",
       "Since then, I have dedicated time to reviewing and updating that knowledge: understanding the fundamentals before accumulating tools, and applying them with the technologies currently used in web development.",
-      "That review led me to an area that especially interests me: Artificial Intelligence and Big Data. It is the direction in which I want to grow, which is why I have focused my education on data analysis and intelligent systems.",
+      "That review led me to an area that especially interests me: Full Stack development. It is the direction in which I want to grow, which is why I am learning React and Node.js to work on both the interface and the server.",
       "My goal now is to join a team where I can contribute my development foundation, keep learning, and take on real responsibilities.",
     ],
     pillars: [
@@ -269,14 +261,14 @@ const en = {
       {
         icon: "layers",
         title: "Next step",
-        text: "Specializing in Artificial Intelligence and Big Data to work with data at a larger scale.",
+        text: "Growing as a Full Stack developer, building complete applications from frontend to backend.",
       },
     ],
   },
   education: {
     kicker: "Education",
     title: "My academic path",
-    lead: "Two stages: a foundation in web development and a specialization in data and artificial intelligence.",
+    lead: "My foundation in web development and my official English certification.",
     items: [
       {
         title: "Higher Technician in Web Application Development",
@@ -297,22 +289,15 @@ const en = {
         ],
       },
       {
-        title: "Artificial Intelligence and Big Data Specialization Course",
-        subtitle: "Specialization",
-        center: "Instituto Nebrija de Formación Profesional",
-        period: "2026-2027",
-        status: "next",
-        statusText: "Currently studying",
+        title: "B2 First",
+        subtitle: "Language Certification",
+        center: "Cambridge English",
+        period: "2026",
+        status: "done",
+        statusText: "Certified",
         description:
-          "Specialization focused on data analysis and processing, artificial intelligence, machine learning, and the development of data-driven solutions.",
-        tags: [
-          "Artificial Intelligence",
-          "Big Data",
-          "Data Analysis",
-          "Machine Learning",
-          "Cloud",
-          "Automation",
-        ],
+          "Official B2-level English certification under the Common European Framework of Reference (CEFR), demonstrating the ability to communicate confidently in professional and academic settings.",
+        tags: ["English", "B2", "CEFR"],
       },
     ],
   },
@@ -333,7 +318,7 @@ const en = {
           { name: "CSS", level: "base" },
           { name: "JavaScript", level: "base" },
           { name: "Responsive Design", level: "base" },
-          { name: "React", level: "learning" },
+          { name: "React", level: "base" },
         ],
       },
       {
@@ -344,19 +329,18 @@ const en = {
           { name: "PHP", level: "base" },
           { name: "SQL", level: "base" },
           { name: "Databases", level: "base" },
-          { name: "Node.js", level: "learning" },
+          { name: "Node.js", level: "base" },
         ],
       },
       {
-        group: "Artificial Intelligence & Big Data",
-        icon: "spark",
+        group: "Tools",
+        icon: "layers",
         items: [
-          { name: "Big Data", level: "learning" },
-          { name: "Machine Learning", level: "learning" },
-          { name: "Data Analysis", level: "learning" },
-          { name: "Automation", level: "learning" },
-          { name: "Python", level: "learning" },
-          { name: "Artificial Intelligence", level: "learning" },
+          { name: "Git", level: "base" },
+          { name: "GitHub", level: "base" },
+          { name: "VS Code", level: "base" },
+          { name: "English B2", level: "base" },
+          { name: "npm", level: "base" },
         ],
       },
     ],
@@ -391,7 +375,7 @@ const en = {
   contact: {
     kicker: "Contact",
     title: "Let's talk",
-    lead: "If you are looking for a junior profile with a foundation in web development and the desire to grow in AI and data, get in touch.",
+    lead: "If you are looking for a junior profile with a foundation in web development and the desire to grow as a Full Stack developer, get in touch.",
     labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
     ctaTitle: "Shall we work together?",
     ctaText:
