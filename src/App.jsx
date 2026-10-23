@@ -48,6 +48,26 @@ function App() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  // El HTML trae título y descripción SEO en español; al cambiar a inglés se traducen.
+  const seoDefaults = useRef(null);
+  useEffect(() => {
+    const description = document.querySelector('meta[name="description"]');
+    seoDefaults.current ??= {
+      title: document.title,
+      description: description?.content ?? "",
+    };
+    const english = locale === "en";
+    document.title = english
+      ? `${portfolio.profile.name} · Full Stack Web Developer in Segovia`
+      : seoDefaults.current.title;
+    description?.setAttribute(
+      "content",
+      english
+        ? "Portfolio of Hugo López Sanz, Full Stack web developer in Segovia, Spain. Higher Technician in Web Application Development with JavaScript, React, Node.js, Java, PHP and SQL. Available for internships and a first role."
+        : seoDefaults.current.description,
+    );
+  }, [locale, portfolio.profile.name]);
+
   // Nada se muestra hasta que carguen recursos de la página, fuentes y modelo 3D.
   useEffect(() => {
     const f = flags.current;

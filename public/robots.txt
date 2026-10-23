@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-seven-eta-36.vercel.app/sitemap.xml
