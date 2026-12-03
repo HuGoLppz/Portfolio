@@ -81,7 +81,7 @@ const Hero = ({ content, onCharacterReady }) => {
           <div className="hero__cta enter d5">
             <a className="btn btn--primary" href="#proyectos">
               {hero.viewProjects}
-              <Icon name="arrow" size={17} />
+              
             </a>
 
             <a className="btn btn--ghost" href="#contacto">

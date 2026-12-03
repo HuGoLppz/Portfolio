@@ -29,6 +29,18 @@ const HARMONICS = [
   [7, 0.014, 1.3, -0.045],
 ];
 
+// Bolitas doradas extra: [curva, velocidad angular, fase inicial, radio]
+// Velocidades con signo distinto para que unas giren en sentido contrario.
+const ORBITERS = [
+  [4, 0.19, 1.2, 2.8],
+  [7, -0.14, 3.6, 3.2],
+  [10, 0.09, 5.1, 3],
+  [12, -0.07, 0.4, 2.6],
+  [17, 0.06, 2.4, 3.4],
+  [19, -0.05, 4.4, 2.8],
+  [21, 0.04, 0.9, 3.2],
+];
+
 const RING_IDS = Array.from({ length: RINGS }, (_, k) => k);
 const ringOffset = (k, t) => {
   const depth = 1 - (k / RINGS) * 0.7;
@@ -60,6 +72,7 @@ const HeroContours = () => {
   const dotRef = useRef(null);
   const haloRef = useRef(null);
   const crossRef = useRef(null);
+  const orbiterRefs = useRef([]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -85,6 +98,13 @@ const HeroContours = () => {
       const at = `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`;
       dotRef.current?.setAttribute("transform", at);
       haloRef.current?.setAttribute("transform", at);
+      ORBITERS.forEach(([ring, speed, phase], i) => {
+        const [ox, oy] = ringPoint(ring, phase + t * speed, t);
+        orbiterRefs.current[i]?.setAttribute(
+          "transform",
+          `translate(${ox.toFixed(1)} ${oy.toFixed(1)})`,
+        );
+      });
       const [cx, cy] = ringOffset(0, t);
       crossRef.current?.setAttribute(
         "transform",
@@ -166,6 +186,18 @@ const HeroContours = () => {
         <g ref={crossRef} className="hero__art-cross">
           <path d={`M${CX - 14} ${CY}H${CX + 14}M${CX} ${CY - 14}V${CY + 14}`} />
         </g>
+
+        {ORBITERS.map(([, , , r], i) => (
+          <g
+            key={i}
+            ref={(el) => {
+              orbiterRefs.current[i] = el;
+            }}
+          >
+            <circle className="hero__art-halo" r={r * 2.8} />
+            <circle className="hero__art-dot is-small" r={r} />
+          </g>
+        ))}
 
         <g ref={haloRef}>
           <circle className="hero__art-halo" r="9" />

@@ -12,7 +12,7 @@ const es = {
   profile: {
     name: "Hugo López Sanz",
     role: "Desarrollador web",
-    focus: "Desarrollo Full Stack",
+    focus: "Análisis de datos",
     location: "Segovia, España",
     age: "22 años",
     degree: "Técnico Superior en Desarrollo de Aplicaciones Web",
@@ -31,7 +31,7 @@ const es = {
   hero: {
     roleConnector: "orientado a",
     intro:
-      "Técnico Superior en Desarrollo de Aplicaciones Web, con base en JavaScript, Java, PHP y SQL. Ahora amplío esa base hacia el desarrollo Full Stack, construyendo aplicaciones completas de principio a fin.",
+      "Técnico Superior en Desarrollo de Aplicaciones Web, con base en JavaScript, Java, PHP y SQL. Ahora oriento mi perfil hacia el análisis de datos, formándome en 42 Madrid y en Inteligencia Artificial y Big Data, sin dejar de construir las interfaces interactivas que hacen que esos datos se entiendan.",
     viewProjects: "Ver proyectos",
     contactMe: "Contactar conmigo",
     profileCardLabel: "Ficha de perfil",
@@ -46,12 +46,13 @@ const es = {
   },
   about: {
     kicker: "Sobre mí",
-    title: "Del desarrollo web al Full Stack",
+    title: "Del desarrollo web al análisis de datos",
     paragraphs: [
       "Tengo 22 años y vivo en Segovia, España. Mi punto de partida es el Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web, donde construí la base con la que trabajo hoy: JavaScript, Java, PHP, SQL y el diseño de bases de datos.",
-      "Desde entonces he dedicado tiempo a repasar y modernizar esos conocimientos: entender bien los fundamentos antes de acumular herramientas, y ponerlos en práctica con las tecnologías que se utilizan actualmente en el desarrollo web.",
-      "Esa revisión me llevó a un terreno que me interesa especialmente: el desarrollo Full Stack. Es la dirección en la que quiero crecer, y por eso estoy aprendiendo React y Node.js para trabajar tanto en la interfaz como en el servidor.",
-      "Mi objetivo ahora es incorporarme a un equipo donde poder aportar mi base de desarrollo, seguir aprendiendo y asumir responsabilidades reales.",
+      "Trabajando con bases de datos descubrí lo que más me interesa: no solo guardar información, sino sacarle partido. Por eso estoy orientando mi perfil hacia el análisis de datos.",
+      "Actualmente me formo en dos frentes. En 42 Madrid refuerzo la programación desde los fundamentos, con C, entornos Unix y algoritmia, en un modelo basado en proyectos y aprendizaje entre pares. En el Curso de Especialización en Inteligencia Artificial y Big Data de iLerna trabajo con Python, aprendizaje automático y tratamiento de grandes volúmenes de datos.",
+      "No dejo de lado lo que ya sé hacer: crear interfaces interactivas. Me interesa justo el punto en que se unen ambas cosas, convertir datos en herramientas y visualizaciones que cualquiera pueda explorar.",
+      "Mi objetivo ahora es incorporarme a un equipo donde aportar mi base de desarrollo, crecer en proyectos de datos y asumir responsabilidades reales.",
     ],
     pillars: [
       {
@@ -61,20 +62,20 @@ const es = {
       },
       {
         icon: "trend",
-        title: "Actualización constante",
-        text: "Estoy poniendo al día mis conocimientos con las herramientas y prácticas que se usan hoy en desarrollo.",
+        title: "Enfoque en datos",
+        text: "Me formo en Inteligencia Artificial y Big Data y refuerzo la programación desde la base en 42 Madrid.",
       },
       {
         icon: "layers",
-        title: "Siguiente paso",
-        text: "Crecer como desarrollador Full Stack, construyendo aplicaciones completas de frontend a backend.",
+        title: "Datos que se entienden",
+        text: "Combino el análisis con interfaces interactivas para que los resultados se puedan explorar y comunicar.",
       },
     ],
   },
   education: {
     kicker: "Formación",
     title: "Mi recorrido académico",
-    lead: "Mi base en desarrollo web y mi certificación oficial de inglés.",
+    lead: "Mi base en desarrollo web, mi certificación oficial de inglés y la formación que curso ahora, orientada a datos.",
     items: [
       {
         title: "Técnico Superior en Desarrollo de Aplicaciones Web",
@@ -105,6 +106,34 @@ const es = {
           "Certificación oficial de inglés de nivel B2 del Marco Común Europeo de Referencia (MCER), que acredita la capacidad de comunicarse con soltura en contextos profesionales y académicos.",
         tags: ["Inglés", "B2", "MCER"],
       },
+      {
+        title: "Formación en programación",
+        subtitle: "Formación en programación",
+        center: "42 Madrid",
+        period: "Actualidad",
+        status: "next",
+        statusText: "Cursando actualmente",
+        description:
+          "Formación en programación basada en proyectos y aprendizaje entre pares, sin clases magistrales. Trabajo en C y en entornos Unix, con foco en algoritmia, gestión de memoria y resolución autónoma de problemas.",
+        tags: ["C", "Unix", "Shell", "Algoritmia", "Aprendizaje entre pares"],
+      },
+      {
+        title: "Curso de Especialización en Inteligencia Artificial y Big Data",
+        subtitle: "Formación Profesional",
+        center: "iLerna",
+        period: "Actualidad",
+        status: "next",
+        statusText: "Cursando actualmente",
+        description:
+          "Especialización oficial de Formación Profesional que amplía el ciclo de Desarrollo de Aplicaciones Web hacia el tratamiento y el análisis de datos: modelos de inteligencia artificial, aprendizaje automático, programación de IA y sistemas de Big Data.",
+        tags: [
+          "Python",
+          "Análisis de datos",
+          "Machine Learning",
+          "Big Data",
+          "Inteligencia Artificial",
+        ],
+      },
     ],
   },
   skills: {
@@ -117,7 +146,27 @@ const es = {
     learningAriaSuffix: ", en aprendizaje o actualización",
     groups: [
       {
-        group: "Desarrollo web",
+        group: "Análisis de datos",
+        icon: "trend",
+        items: [
+          { name: "SQL", level: "base" },
+          { name: "Modelado de bases de datos", level: "base" },
+          { name: "Python", level: "learning" },
+          { name: "Limpieza y tratamiento de datos", level: "learning" },
+          { name: "Visualización de datos", level: "learning" },
+        ],
+      },
+      {
+        group: "IA y Big Data",
+        icon: "spark",
+        items: [
+          { name: "Machine Learning", level: "learning" },
+          { name: "Modelos de IA", level: "learning" },
+          { name: "Big Data", level: "learning" },
+        ],
+      },
+      {
+        group: "Interfaces interactivas",
         icon: "code",
         items: [
           { name: "HTML", level: "base" },
@@ -128,14 +177,14 @@ const es = {
         ],
       },
       {
-        group: "Backend y bases de datos",
+        group: "Programación y backend",
         icon: "server",
         items: [
           { name: "Java", level: "base" },
           { name: "PHP", level: "base" },
-          { name: "SQL", level: "base" },
-          { name: "Bases de datos", level: "base" },
           { name: "Node.js", level: "base" },
+          { name: "C", level: "learning" },
+          { name: "Unix / Shell", level: "learning" },
         ],
       },
       {
@@ -159,13 +208,13 @@ const es = {
     repository: "GitHub",
     items: [
       {
-        focus: "Aplicación web",
-        title: "AutoRRSS",
+        focus: "Aplicación para empresas",
+        title: "Gestor de Horarios",
         description:
-          "Aplicación web orientada a la creación de contenido e ideas para redes sociales mediante el uso de inteligencia artificial.",
-        tech: ["Inteligencia Artificial", "Redes sociales"],
+          "Aplicación que he desarrollado para que una empresa gestione los fichajes de sus empleados. Está pensada para que fichar forme parte natural del día a día, sin pasos de más.",
+        tech: ["Control horario", "Fichajes", "Gestión de empleados"],
         url: "",
-        repo: "https://github.com/HuGoLppz/AutoRRSS",
+        repo: "",
       },
       {
         focus: "Aplicación web",
@@ -174,14 +223,14 @@ const es = {
           "Aplicación web para gestionar ingresos y gastos personales y mantener un control sencillo de las finanzas.",
         tech: ["Finanzas", "Gestión personal"],
         url: "",
-        repo: "https://github.com/HuGoLppz/FinTrack---Personal-Finance-Manager",
+        repo: "https://github.com/HuGoLppz/FinTrack",
       },
     ],
   },
   contact: {
     kicker: "Contacto",
     title: "Hablemos",
-    lead: "Si buscas un perfil junior con base en desarrollo web y ganas de crecer como Full Stack, escríbeme.",
+    lead: "Si buscas un perfil junior con base en desarrollo web, orientado al análisis de datos y capaz de construir las interfaces para presentarlos, escríbeme.",
     labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
     ctaTitle: "¿Trabajamos juntos?",
     ctaText:
@@ -206,7 +255,7 @@ const en = {
   profile: {
     ...es.profile,
     role: "Web Developer",
-    focus: "Full Stack Development",
+    focus: "Data Analysis",
     location: "Segovia, Spain",
     age: "22 years old",
     degree: "Higher Technician in Web Application Development",
@@ -225,7 +274,7 @@ const en = {
     ...es.hero,
     roleConnector: "focused on",
     intro:
-      "Higher Technician in Web Application Development, with a foundation in JavaScript, Java, PHP, and SQL. I am now expanding that foundation into Full Stack development, building complete applications from end to end.",
+      "Higher Technician in Web Application Development, with a foundation in JavaScript, Java, PHP, and SQL. I am now steering my profile towards data analysis, studying at 42 Madrid and specialising in Artificial Intelligence and Big Data, while still building the interactive interfaces that make that data easy to understand.",
     viewProjects: "View projects",
     contactMe: "Contact me",
     profileCardLabel: "Profile card",
@@ -240,12 +289,13 @@ const en = {
   },
   about: {
     kicker: "About me",
-    title: "From web development to Full Stack",
+    title: "From web development to data analysis",
     paragraphs: [
       "I am 22 years old and live in Segovia, Spain. My starting point was a Higher Vocational Training Diploma in Web Application Development, where I built the foundation I work with today: JavaScript, Java, PHP, SQL, and database design.",
-      "Since then, I have dedicated time to reviewing and updating that knowledge: understanding the fundamentals before accumulating tools, and applying them with the technologies currently used in web development.",
-      "That review led me to an area that especially interests me: Full Stack development. It is the direction in which I want to grow, which is why I am learning React and Node.js to work on both the interface and the server.",
-      "My goal now is to join a team where I can contribute my development foundation, keep learning, and take on real responsibilities.",
+      "Working with databases showed me what interests me most: not just storing information, but making use of it. That is why I am steering my profile towards data analysis.",
+      "I am currently studying on two fronts. At 42 Madrid I am strengthening my programming from the fundamentals, with C, Unix environments, and algorithms, in a project-based, peer-to-peer model. In iLerna's Specialisation Course in Artificial Intelligence and Big Data I work with Python, machine learning, and the processing of large volumes of data.",
+      "I am not leaving behind what I already know how to do: building interactive interfaces. What interests me is exactly where the two meet, turning data into tools and visualisations that anyone can explore.",
+      "My goal now is to join a team where I can contribute my development foundation, grow in data projects, and take on real responsibilities.",
     ],
     pillars: [
       {
@@ -255,20 +305,20 @@ const en = {
       },
       {
         icon: "trend",
-        title: "Continuous learning",
-        text: "I keep my knowledge current with the tools and practices used in development today.",
+        title: "Data focus",
+        text: "I am training in Artificial Intelligence and Big Data and strengthening my programming fundamentals at 42 Madrid.",
       },
       {
         icon: "layers",
-        title: "Next step",
-        text: "Growing as a Full Stack developer, building complete applications from frontend to backend.",
+        title: "Data people understand",
+        text: "I combine analysis with interactive interfaces so that results can be explored and communicated.",
       },
     ],
   },
   education: {
     kicker: "Education",
     title: "My academic path",
-    lead: "My foundation in web development and my official English certification.",
+    lead: "My foundation in web development, my official English certification, and the data-focused training I am currently studying.",
     items: [
       {
         title: "Higher Technician in Web Application Development",
@@ -299,6 +349,34 @@ const en = {
           "Official B2-level English certification under the Common European Framework of Reference (CEFR), demonstrating the ability to communicate confidently in professional and academic settings.",
         tags: ["English", "B2", "CEFR"],
       },
+      {
+        title: "Programming Training",
+        subtitle: "Programming Training",
+        center: "42 Madrid",
+        period: "Present",
+        status: "next",
+        statusText: "Currently studying",
+        description:
+          "Project-based programming training with peer-to-peer learning and no lectures. I work in C and Unix environments, focusing on algorithms, memory management, and independent problem solving.",
+        tags: ["C", "Unix", "Shell", "Algorithms", "Peer Learning"],
+      },
+      {
+        title: "Specialisation Course in Artificial Intelligence and Big Data",
+        subtitle: "Vocational Training",
+        center: "iLerna",
+        period: "Present",
+        status: "next",
+        statusText: "Currently studying",
+        description:
+          "Official vocational specialisation that extends the Web Application Development diploma into data processing and analysis: artificial intelligence models, machine learning, AI programming, and Big Data systems.",
+        tags: [
+          "Python",
+          "Data Analysis",
+          "Machine Learning",
+          "Big Data",
+          "Artificial Intelligence",
+        ],
+      },
     ],
   },
   skills: {
@@ -311,7 +389,27 @@ const en = {
     learningAriaSuffix: ", learning or updating",
     groups: [
       {
-        group: "Web Development",
+        group: "Data Analysis",
+        icon: "trend",
+        items: [
+          { name: "SQL", level: "base" },
+          { name: "Database Modelling", level: "base" },
+          { name: "Python", level: "learning" },
+          { name: "Data Cleaning & Wrangling", level: "learning" },
+          { name: "Data Visualisation", level: "learning" },
+        ],
+      },
+      {
+        group: "AI & Big Data",
+        icon: "spark",
+        items: [
+          { name: "Machine Learning", level: "learning" },
+          { name: "AI Models", level: "learning" },
+          { name: "Big Data", level: "learning" },
+        ],
+      },
+      {
+        group: "Interactive Interfaces",
         icon: "code",
         items: [
           { name: "HTML", level: "base" },
@@ -322,14 +420,14 @@ const en = {
         ],
       },
       {
-        group: "Backend & Databases",
+        group: "Programming & Backend",
         icon: "server",
         items: [
           { name: "Java", level: "base" },
           { name: "PHP", level: "base" },
-          { name: "SQL", level: "base" },
-          { name: "Databases", level: "base" },
           { name: "Node.js", level: "base" },
+          { name: "C", level: "learning" },
+          { name: "Unix / Shell", level: "learning" },
         ],
       },
       {
@@ -353,13 +451,13 @@ const en = {
     repository: "GitHub",
     items: [
       {
-        focus: "Web Application",
-        title: "AutoRRSS",
+        focus: "Business Application",
+        title: "Gestor de Horarios",
         description:
-          "Web application focused on creating social media content and ideas using artificial intelligence.",
-        tech: ["Artificial Intelligence", "Social Media"],
+          "An application I developed so that a company can manage its employees' clock-ins. It is designed to make clocking in a natural part of the working day, with no extra steps.",
+        tech: ["Time Tracking", "Clock-ins", "Employee Management"],
         url: "",
-        repo: "https://github.com/HuGoLppz/AutoRRSS",
+        repo: "",
       },
       {
         focus: "Web Application",
@@ -368,14 +466,14 @@ const en = {
           "Web application for managing personal income and expenses and keeping track of everyday finances.",
         tech: ["Finance", "Personal Management"],
         url: "",
-        repo: "https://github.com/HuGoLppz/FinTrack---Personal-Finance-Manager",
+        repo: "https://github.com/HuGoLppz/FinTrack",
       },
     ],
   },
   contact: {
     kicker: "Contact",
     title: "Let's talk",
-    lead: "If you are looking for a junior profile with a foundation in web development and the desire to grow as a Full Stack developer, get in touch.",
+    lead: "If you are looking for a junior profile with a foundation in web development, focused on data analysis and able to build the interfaces that present it, get in touch.",
     labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
     ctaTitle: "Shall we work together?",
     ctaText:

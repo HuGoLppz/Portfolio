@@ -15,12 +15,15 @@ const escape = (value) =>
     .replace(/"/g, "&quot;");
 
 export const SEO = {
-  title: `${profile.name} · Desarrollador web Full Stack en Segovia`,
+  title: `${profile.name} · Desarrollador web orientado al análisis de datos`,
   description:
-    "Portfolio de Hugo López Sanz, desarrollador web Full Stack en Segovia (España). Técnico Superior en DAW con JavaScript, React, Node.js, Java, PHP y SQL. Disponible para prácticas y primer empleo.",
+    "Portfolio de Hugo López Sanz, desarrollador web en Segovia (España) orientado al análisis de datos. Técnico Superior en DAW con SQL, JavaScript, React, Java y PHP; estudiando en 42 Madrid y el Curso de Especialización en IA y Big Data. Disponible para prácticas y primer empleo.",
   image: new URL("og-image.png", SITE_URL).href,
-  imageAlt: `${profile.name}, desarrollador web Full Stack`,
+  imageAlt: `${profile.name}, desarrollador web orientado al análisis de datos`,
 };
+
+// Solo lo terminado cuenta como titulación o centro de procedencia.
+const completed = es.education.items.filter((item) => item.status === "done");
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -47,7 +50,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${SITE_URL}#person`,
       name: profile.name,
-      jobTitle: "Desarrollador web Full Stack",
+      jobTitle: "Desarrollador web orientado al análisis de datos",
       description: SEO.description,
       url: SITE_URL,
       image: SEO.image,
@@ -58,10 +61,10 @@ const jsonLd = {
         addressCountry: "ES",
       },
       sameAs: [CONTACT.linkedin, CONTACT.github],
-      alumniOf: es.education.items
+      alumniOf: completed
         .filter((item) => item.subtitle === "Formación Profesional")
         .map((item) => ({ "@type": "EducationalOrganization", name: item.center })),
-      hasCredential: es.education.items.map((item) => ({
+      hasCredential: completed.map((item) => ({
         "@type": "EducationalOccupationalCredential",
         name: item.title,
         credentialCategory: item.subtitle,
