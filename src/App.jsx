@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Navbar from "./Components/Layout/Navbar.jsx";
 import Hero from "./Components/Hero/Hero.jsx";
 import About from "./Components/Sections/About.jsx";
+import Experience from "./Components/Sections/Experience.jsx";
 import Education from "./Components/Sections/Education.jsx";
 import Skills from "./Components/Sections/Skills.jsx";
 import Projects from "./Components/Sections/Projects.jsx";
@@ -58,12 +59,12 @@ function App() {
     };
     const english = locale === "en";
     document.title = english
-      ? `${portfolio.profile.name} · Full Stack Web Developer in Segovia`
+      ? `${portfolio.profile.name} · Web Developer focused on Data Analysis`
       : seoDefaults.current.title;
     description?.setAttribute(
       "content",
       english
-        ? "Portfolio of Hugo López Sanz, Full Stack web developer in Segovia, Spain. Higher Technician in Web Application Development with JavaScript, React, Node.js, Java, PHP and SQL. Available for internships and a first role."
+        ? "Portfolio of Hugo López Sanz, web developer in Segovia, Spain, focused on data analysis. Higher Technician in Web Application Development with SQL, JavaScript, React, Java and PHP; studying at 42 Madrid and a Specialisation Course in AI and Big Data. Available for internships and a first role."
         : seoDefaults.current.description,
     );
   }, [locale, portfolio.profile.name]);
@@ -127,6 +128,7 @@ function App() {
       <main id="main">
         <Hero content={portfolio} onCharacterReady={onCharacterReady} />
         <About content={portfolio} />
+        <Experience content={portfolio} />
         <Education content={portfolio} />
         <Skills content={portfolio} />
         <Projects content={portfolio} />

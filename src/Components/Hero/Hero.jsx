@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import Icon from "../Common/Icon";
+import { CONTACT } from "../../Data/portfolio";
 import HeroContours from "./HeroContours";
 import Character3D from "./Character3D";
 
@@ -86,6 +87,16 @@ const Hero = ({ content, onCharacterReady }) => {
 
             <a className="btn btn--ghost" href="#contacto">
               {hero.contactMe}
+            </a>
+
+            <a
+              className="btn btn--ghost"
+              href={CONTACT.cv}
+              download={CONTACT.cvFileName}
+              type="application/pdf"
+            >
+              <Icon name="download" size={17} />
+              {hero.downloadCv}
             </a>
           </div>
         </div>

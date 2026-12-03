@@ -788,6 +788,19 @@ p {
   margin-bottom: 1.2rem;
 }
 
+.tl__list {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 36rem;
+  margin: 0 0 1.2rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.tl__list li::marker {
+  color: var(--water);
+}
+
 .taglist {
   display: flex;
   flex-wrap: wrap;
@@ -1035,6 +1048,12 @@ a.contact__card:hover .contact__value {
   max-width: 28rem;
 }
 
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
 /* ------------------------------------------------------------------
    Pie
 ------------------------------------------------------------------- */
@@ -1262,6 +1281,11 @@ a.contact__card:hover .contact__value {
     margin-top: 2rem;
     padding: 1.5rem;
     border-radius: 2px;
+  }
+
+  .cta__actions {
+    width: 100%;
+    flex-direction: column;
   }
 
   .cta .btn {

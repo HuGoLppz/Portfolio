@@ -4,6 +4,9 @@ export const CONTACT = {
   email: "hugolopezsanz08@gmail.com",
   linkedin: "https://www.linkedin.com/in/hugolopezsanz",
   github: "https://github.com/HuGoLppz",
+  // Servido desde public/. Versión sin número de teléfono.
+  cv: "/cv-hugo-lopez-sanz.pdf",
+  cvFileName: "CV-Hugo-Lopez-Sanz.pdf",
 };
 
 const es = {
@@ -23,6 +26,7 @@ const es = {
   sections: [
     { id: "inicio", label: "Inicio" },
     { id: "sobre-mi", label: "Sobre mí" },
+    { id: "experiencia", label: "Experiencia" },
     { id: "formacion", label: "Formación" },
     { id: "skills", label: "Skills" },
     { id: "proyectos", label: "Proyectos" },
@@ -34,6 +38,7 @@ const es = {
       "Técnico Superior en Desarrollo de Aplicaciones Web, con base en JavaScript, Java, PHP y SQL. Ahora oriento mi perfil hacia el análisis de datos, formándome en 42 Madrid y en Inteligencia Artificial y Big Data, sin dejar de construir las interfaces interactivas que hacen que esos datos se entiendan.",
     viewProjects: "Ver proyectos",
     contactMe: "Contactar conmigo",
+    downloadCv: "Descargar CV",
     profileCardLabel: "Ficha de perfil",
     addPhoto: "[AÑADIR FOTOGRAFÍA]",
     details: {
@@ -69,6 +74,27 @@ const es = {
         icon: "layers",
         title: "Datos que se entienden",
         text: "Combino el análisis con interfaces interactivas para que los resultados se puedan explorar y comunicar.",
+      },
+    ],
+  },
+  experience: {
+    kicker: "Experiencia",
+    title: "Experiencia profesional",
+    lead: "Mis prácticas en empresa, trabajando en proyectos reales dentro de un equipo de desarrollo.",
+    items: [
+      {
+        role: "Desarrollador Full Stack en prácticas",
+        company: "DataSolution",
+        location: "Segovia",
+        period: "Sep – Dic 2024",
+        type: "Prácticas",
+        tasks: [
+          "Desarrollo de funcionalidades en aplicaciones web con React en el front-end y Node.js en el back-end.",
+          "Creación y mantenimiento de sitios web con WordPress.",
+          "Control de versiones y trabajo colaborativo con Git y GitHub.",
+          "Redacción de documentación técnica de los proyectos.",
+        ],
+        tags: ["React", "Node.js", "WordPress", "Git", "GitHub", "Documentación técnica"],
       },
     ],
   },
@@ -196,6 +222,7 @@ const es = {
           { name: "VS Code", level: "base" },
           { name: "Inglés B2", level: "base" },
           { name: "npm", level: "base" },
+          { name: "WordPress", level: "base" },
         ],
       },
     ],
@@ -236,6 +263,7 @@ const es = {
     ctaText:
       "Disponible para prácticas, primer empleo o proyectos en los que aportar y seguir aprendiendo.",
     sendEmail: "Enviar un email",
+    downloadCv: "Descargar CV",
   },
   navigation: {
     mainLabel: "Navegación principal",
@@ -265,6 +293,7 @@ const en = {
   sections: [
     { id: "inicio", label: "Home" },
     { id: "sobre-mi", label: "About me" },
+    { id: "experiencia", label: "Experience" },
     { id: "formacion", label: "Education" },
     { id: "skills", label: "Skills" },
     { id: "proyectos", label: "Projects" },
@@ -277,6 +306,7 @@ const en = {
       "Higher Technician in Web Application Development, with a foundation in JavaScript, Java, PHP, and SQL. I am now steering my profile towards data analysis, studying at 42 Madrid and specialising in Artificial Intelligence and Big Data, while still building the interactive interfaces that make that data easy to understand.",
     viewProjects: "View projects",
     contactMe: "Contact me",
+    downloadCv: "Download CV (ES)",
     profileCardLabel: "Profile card",
     addPhoto: "[ADD PHOTO]",
     details: {
@@ -312,6 +342,27 @@ const en = {
         icon: "layers",
         title: "Data people understand",
         text: "I combine analysis with interactive interfaces so that results can be explored and communicated.",
+      },
+    ],
+  },
+  experience: {
+    kicker: "Experience",
+    title: "Professional experience",
+    lead: "My work placement, working on real projects as part of a development team.",
+    items: [
+      {
+        role: "Full Stack Developer Intern",
+        company: "DataSolution",
+        location: "Segovia",
+        period: "Sep – Dec 2024",
+        type: "Internship",
+        tasks: [
+          "Developed features for web applications with React on the front end and Node.js on the back end.",
+          "Built and maintained websites with WordPress.",
+          "Version control and collaborative work with Git and GitHub.",
+          "Wrote technical documentation for the projects.",
+        ],
+        tags: ["React", "Node.js", "WordPress", "Git", "GitHub", "Technical Documentation"],
       },
     ],
   },
@@ -439,6 +490,7 @@ const en = {
           { name: "VS Code", level: "base" },
           { name: "English B2", level: "base" },
           { name: "npm", level: "base" },
+          { name: "WordPress", level: "base" },
         ],
       },
     ],
@@ -479,6 +531,7 @@ const en = {
     ctaText:
       "Available for internships, a first role, or projects where I can contribute and keep learning.",
     sendEmail: "Send an email",
+    downloadCv: "Download CV (ES)",
   },
   navigation: {
     mainLabel: "Main navigation",

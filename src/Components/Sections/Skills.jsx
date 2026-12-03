@@ -5,7 +5,7 @@ const Skills = ({ content }) => {
   const { skills } = content;
 
   return (
-  <section className="section" id="skills">
+  <section className="section section--alt" id="skills">
     <div className="wrap">
       <SectionHead
         kicker={skills.kicker}

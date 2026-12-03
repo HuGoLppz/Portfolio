@@ -36,7 +36,7 @@ const Contact = ({ content }) => {
   ];
 
   return (
-    <section className="section" id="contacto">
+    <section className="section section--alt" id="contacto">
       <div className="wrap">
         <SectionHead
           kicker={contactText.kicker}
@@ -111,22 +111,34 @@ const Contact = ({ content }) => {
             <p>{contactText.ctaText}</p>
           </div>
 
-          {isPlaceholder(CONTACT.email) ? (
-            <button
-              className="btn btn--primary"
-              disabled
-            >
-              {contactText.sendEmail}
-            </button>
-          ) : (
+          <div className="cta__actions">
             <a
-              className="btn btn--primary"
-              href={"mailto:" + CONTACT.email}
+              className="btn btn--ghost"
+              href={CONTACT.cv}
+              download={CONTACT.cvFileName}
+              type="application/pdf"
             >
-              {contactText.sendEmail}
-              <Icon name="arrow" size={17} />
+              <Icon name="download" size={17} />
+              {contactText.downloadCv}
             </a>
-          )}
+
+            {isPlaceholder(CONTACT.email) ? (
+              <button
+                className="btn btn--primary"
+                disabled
+              >
+                {contactText.sendEmail}
+              </button>
+            ) : (
+              <a
+                className="btn btn--primary"
+                href={"mailto:" + CONTACT.email}
+              >
+                {contactText.sendEmail}
+                <Icon name="arrow" size={17} />
+              </a>
+            )}
+          </div>
         </Reveal>
       </div>
     </section>

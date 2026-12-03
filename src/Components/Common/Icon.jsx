@@ -64,6 +64,8 @@ const Icon = ({ name, size = 18 }) => {
 
     trend: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
 
+    download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
+
     pin: (
       <>
         <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" />

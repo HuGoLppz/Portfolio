@@ -8,7 +8,7 @@ const Projects = ({ content }) => {
   const { projects } = content;
 
   return (
-  <section className="section section--alt" id="proyectos">
+  <section className="section" id="proyectos">
     <div className="wrap">
       <SectionHead
         kicker={projects.kicker}

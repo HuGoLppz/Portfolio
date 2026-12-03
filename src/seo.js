@@ -97,6 +97,17 @@ export const staticContent = `
           ${es.about.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("\n          ")}
         </section>
         <section>
+          <h2>${escape(es.experience.kicker)}</h2>
+          <ul>
+            ${es.experience.items
+              .map(
+                (item) =>
+                  `<li><strong>${escape(item.role)}</strong> · ${escape(item.company)}, ${escape(item.location)} (${escape(item.period)}): ${item.tasks.map(escape).join(" ")}</li>`,
+              )
+              .join("\n            ")}
+          </ul>
+        </section>
+        <section>
           <h2>${escape(es.education.kicker)}</h2>
           <ul>
             ${es.education.items
