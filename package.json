@@ -6,7 +6,8 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild",
-    "preview": "rsbuild preview"
+    "preview": "rsbuild preview",
+    "compress-model": "gltf-transform resize src/assets/character_realistic.glb .cache/model-1-resize.glb --width 2048 --height 2048 && gltf-transform webp .cache/model-1-resize.glb .cache/model-2-webp.glb --quality 88 --effort 80 && gltf-transform meshopt .cache/model-2-webp.glb src/assets/character_realistic.min.glb --level medium"
   },
   "dependencies": {
     "react": "^19.3.0",
@@ -14,7 +15,9 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@rsbuild/core": "^2.2.7",
-    "@rsbuild/plugin-react": "^2.1.0"
+    "@rsbuild/plugin-react": "^2.1.0",
+    "sharp": "^0.35.6"
   }
 }

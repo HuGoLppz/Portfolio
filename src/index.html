@@ -135,6 +135,9 @@
       #boot-loader .dot {
         fill: var(--b-gold);
       }
+      #boot-loader .dot.is-small {
+        fill-opacity: 0.9;
+      }
       #boot-loader .halo {
         fill: none;
         stroke: var(--b-gold);
@@ -169,6 +172,7 @@
         <g id="boot-cross" class="cross">
           <path d="M536 450H564M550 436V464" />
         </g>
+        <g id="boot-orbiters"></g>
         <g id="boot-halo"><circle class="halo" r="9" /></g>
         <g id="boot-dot"><circle class="dot" r="3.2" /></g>
       </svg>
@@ -191,6 +195,32 @@
           [5, 0.03, 4, 0.06],
           [7, 0.014, 1.3, -0.045],
         ];
+        // Bolitas que orbitan, iguales que ORBITERS en HeroContours.jsx:
+        // [curva, velocidad angular, fase inicial, radio]
+        var ORBITERS = [
+          [4, 0.19, 1.2, 2.8],
+          [7, -0.14, 3.6, 3.2],
+          [10, 0.09, 5.1, 3],
+          [12, -0.07, 0.4, 2.6],
+          [17, 0.06, 2.4, 3.4],
+          [19, -0.05, 4.4, 2.8],
+          [21, 0.04, 0.9, 3.2],
+        ];
+        var orbitersGroup = document.getElementById("boot-orbiters");
+        var orbiters = [];
+        for (var o = 0; o < ORBITERS.length; o++) {
+          var og = document.createElementNS(NS, "g");
+          var oh = document.createElementNS(NS, "circle");
+          oh.setAttribute("class", "halo");
+          oh.setAttribute("r", ORBITERS[o][3] * 2.8);
+          var od = document.createElementNS(NS, "circle");
+          od.setAttribute("class", "dot is-small");
+          od.setAttribute("r", ORBITERS[o][3]);
+          og.appendChild(oh);
+          og.appendChild(od);
+          orbitersGroup.appendChild(og);
+          orbiters.push(og);
+        }
         var g = document.getElementById("boot-rings");
         var paths = [];
         for (var k = 0; k < RINGS; k++) {
@@ -237,6 +267,13 @@
             at = "translate(" + w[0].toFixed(1) + " " + w[1].toFixed(1) + ")";
           dot.setAttribute("transform", at);
           halo.setAttribute("transform", at);
+          for (var j = 0; j < ORBITERS.length; j++) {
+            var op = pt(ORBITERS[j][0], ORBITERS[j][2] + t * ORBITERS[j][1], t);
+            orbiters[j].setAttribute(
+              "transform",
+              "translate(" + op[0].toFixed(1) + " " + op[1].toFixed(1) + ")",
+            );
+          }
           var c = off(0, t);
           cross.setAttribute(
             "transform",

@@ -105,6 +105,45 @@ function App() {
     return () => clearTimeout(t);
   }, [ready]);
 
+  // Enlaces internos (#seccion): desplazan sin escribir el ancla en la URL.
+  useEffect(() => {
+    const scrollToId = (id) => {
+      const target = id && document.getElementById(id);
+      if (!target) return false;
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      return true;
+    };
+
+    const onClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link) return;
+      if (scrollToId(decodeURIComponent(link.getAttribute("href").slice(1)))) {
+        event.preventDefault();
+      }
+    };
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // Si llega un ancla en la URL (al entrar con /#proyectos o al cambiarla a mano),
+  // se va a la sección y se limpia la URL.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const consumeHash = () => {
+      if (!window.location.hash) return;
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    };
+    consumeHash();
+    window.addEventListener("hashchange", consumeHash);
+    return () => window.removeEventListener("hashchange", consumeHash);
+  }, [ready]);
+
   const toggleTheme = useCallback(() => {
     setTheme((current) =>
       current === "dark" ? "light" : "dark"

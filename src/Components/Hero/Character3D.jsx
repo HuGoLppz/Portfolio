@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import modelUrl from "../../assets/character_realistic.glb";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+// Versión comprimida (meshopt + texturas WebP 2K) generada con `npm run compress-model`
+// a partir de character_realistic.glb, que sigue siendo el original editable.
+import modelUrl from "../../assets/character_realistic.min.glb";
 import { createStudioEnvironment } from "./studioEnvironment.js";
 
 /*
@@ -99,7 +102,7 @@ const Character3D = ({ onReady }) => {
     let model = null;
     let disposed = false;
     let announce = false;
-    new GLTFLoader().load(
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
       modelUrl,
       (gltf) => {
         if (disposed) return;
