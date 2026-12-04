@@ -2,7 +2,11 @@
 // Se derivan de portfolio.js para que el HTML estático no se desincronice del contenido.
 import { CONTACT, getPortfolio } from "./Data/portfolio.js";
 
-export const SITE_URL = "https://portfolio-seven-eta-36.vercel.app/";
+// Dominio canónico: canonical, Open Graph, JSON-LD, robots.txt y sitemap.xml salen de aquí.
+export const SITE_URL = "https://hugolppzdev.vercel.app/";
+
+// Fecha del build (AAAA-MM-DD): lastmod del sitemap y dateModified del JSON-LD.
+export const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 const es = getPortfolio("es");
 const { profile } = es;
@@ -16,7 +20,11 @@ const escape = (value) =>
 
 export const SEO = {
   title: `${profile.name} · Desarrollador web orientado al análisis de datos`,
+  // Meta description y Open Graph: ≤160 caracteres para que Google no la corte.
   description:
+    "Hugo López Sanz, desarrollador web en Segovia orientado al análisis de datos: SQL, JavaScript, React, Java y PHP. Disponible para prácticas y primer empleo.",
+  // Versión larga para el JSON-LD, donde no hay límite de longitud.
+  longDescription:
     "Portfolio de Hugo López Sanz, desarrollador web en Segovia (España) orientado al análisis de datos. Técnico Superior en DAW con SQL, JavaScript, React, Java y PHP; estudiando en 42 Madrid y el Curso de Especialización en IA y Big Data. Disponible para prácticas y primer empleo.",
   image: new URL("og-image.png", SITE_URL).href,
   imageAlt: `${profile.name}, desarrollador web orientado al análisis de datos`,
@@ -28,6 +36,15 @@ const completed = es.education.items.filter((item) => item.status === "done");
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}#image`,
+      url: SEO.image,
+      contentUrl: SEO.image,
+      width: 1200,
+      height: 630,
+      caption: SEO.imageAlt,
+    },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}#website`,
@@ -41,8 +58,10 @@ const jsonLd = {
       "@id": `${SITE_URL}#profile`,
       url: SITE_URL,
       name: SEO.title,
-      description: SEO.description,
+      description: SEO.longDescription,
       inLanguage: "es",
+      dateModified: BUILD_DATE,
+      primaryImageOfPage: { "@id": `${SITE_URL}#image` },
       isPartOf: { "@id": `${SITE_URL}#website` },
       mainEntity: { "@id": `${SITE_URL}#person` },
     },
@@ -50,10 +69,13 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${SITE_URL}#person`,
       name: profile.name,
+      givenName: "Hugo",
+      familyName: "López Sanz",
       jobTitle: "Desarrollador web orientado al análisis de datos",
-      description: SEO.description,
+      description: SEO.longDescription,
       url: SITE_URL,
-      image: SEO.image,
+      image: { "@id": `${SITE_URL}#image` },
+      mainEntityOfPage: { "@id": `${SITE_URL}#profile` },
       email: `mailto:${CONTACT.email}`,
       address: {
         "@type": "PostalAddress",
@@ -146,6 +168,26 @@ export const staticContent = `
             <li><a href="mailto:${escape(CONTACT.email)}">${escape(CONTACT.email)}</a></li>
             <li><a href="${escape(CONTACT.linkedin)}">LinkedIn</a></li>
             <li><a href="${escape(CONTACT.github)}">GitHub</a></li>
+            <li><a href="${escape(CONTACT.cv)}">CV (PDF)</a></li>
           </ul>
         </section>
       </main>`;
+
+// Se generan en el build (rsbuild.config.js) para que nunca apunten a un dominio viejo.
+export const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${new URL("sitemap.xml", SITE_URL).href}
+`;
+
+export const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${SITE_URL}</loc>
+    <lastmod>${BUILD_DATE}</lastmod>
+    <image:image>
+      <image:loc>${SEO.image}</image:loc>
+    </image:image>
+  </url>
+</urlset>
+`;

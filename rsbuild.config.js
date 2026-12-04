@@ -1,11 +1,30 @@
 // @ts-check
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
-import { SEO, SITE_URL, jsonLdScript, staticContent } from './src/seo.js';
+import {
+  SEO,
+  SITE_URL,
+  jsonLdScript,
+  robotsTxt,
+  sitemapXml,
+  staticContent,
+} from './src/seo.js';
+
+/** Emite robots.txt y sitemap.xml generados desde src/seo.js. */
+const pluginSeoFiles = () => ({
+  name: 'seo-files',
+  /** @param {import('@rsbuild/core').RsbuildPluginAPI} api */
+  setup(api) {
+    api.processAssets({ stage: 'additional' }, ({ compilation, sources }) => {
+      compilation.emitAsset('robots.txt', new sources.RawSource(robotsTxt));
+      compilation.emitAsset('sitemap.xml', new sources.RawSource(sitemapXml));
+    });
+  },
+});
 
 // Docs: https://rsbuild.rs/config/
 export default defineConfig({
-  plugins: [pluginReact()],
+  plugins: [pluginReact(), pluginSeoFiles()],
   source: {
     entry: {
       index: './src/index.jsx',

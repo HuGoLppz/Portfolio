@@ -64,7 +64,7 @@ function App() {
     description?.setAttribute(
       "content",
       english
-        ? "Portfolio of Hugo López Sanz, web developer in Segovia, Spain, focused on data analysis. Higher Technician in Web Application Development with SQL, JavaScript, React, Java and PHP; studying at 42 Madrid and a Specialisation Course in AI and Big Data. Available for internships and a first role."
+        ? "Hugo López Sanz, web developer in Segovia, Spain, focused on data analysis: SQL, JavaScript, React, Java and PHP. Available for internships and a first role."
         : seoDefaults.current.description,
     );
   }, [locale, portfolio.profile.name]);
