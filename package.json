@@ -7,9 +7,14 @@
     "build": "rsbuild build",
     "dev": "rsbuild",
     "preview": "rsbuild preview",
-    "compress-model": "gltf-transform resize src/assets/character_realistic.glb .cache/model-1-resize.glb --width 2048 --height 2048 && gltf-transform webp .cache/model-1-resize.glb .cache/model-2-webp.glb --quality 88 --effort 80 && gltf-transform meshopt .cache/model-2-webp.glb src/assets/character_realistic.min.glb --level medium"
+    "compress-model": "gltf-transform resize src/assets/character_realistic.glb .cache/model-1-resize.glb --width 2048 --height 2048 && gltf-transform webp .cache/model-1-resize.glb .cache/model-2-webp.glb --quality 88 --effort 80 && gltf-transform meshopt .cache/model-2-webp.glb src/assets/character_realistic.min.glb --level medium && npm run compress-model:mobile",
+    "compress-model:mobile": "gltf-transform resize src/assets/character_realistic.glb .cache/m-1.glb --width 1024 --height 1024 && gltf-transform simplify .cache/m-1.glb .cache/m-2.glb --ratio 0.5 --error 0.0005 && gltf-transform webp .cache/m-2.glb .cache/m-3.glb --quality 82 --effort 80 && gltf-transform meshopt .cache/m-3.glb src/assets/character_realistic.mobile.glb --level high"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "three": "^0.186.1"

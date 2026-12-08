@@ -2,9 +2,12 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-// Versión comprimida (meshopt + texturas WebP 2K) generada con `npm run compress-model`
-// a partir de character_realistic.glb, que sigue siendo el original editable.
-import modelUrl from "../../assets/character_realistic.min.glb";
+// Versiones comprimidas generadas con `npm run compress-model` a partir de
+// character_realistic.glb, que sigue siendo el original editable:
+// - min: meshopt + texturas WebP 2K (escritorio)
+// - mobile: geometría simplificada + texturas WebP 1K (pantallas pequeñas / táctiles)
+import desktopModelUrl from "../../assets/character_realistic.min.glb";
+import mobileModelUrl from "../../assets/character_realistic.mobile.glb";
 import { createStudioEnvironment } from "./studioEnvironment.js";
 
 /*
@@ -18,6 +21,12 @@ import { createStudioEnvironment } from "./studioEnvironment.js";
 */
 
 const MODEL_HEIGHT = 6.2;
+
+// En móviles y tablets se descarga la versión ligera (~1,7 MB en vez de ~4,3 MB).
+const pickModelUrl = () =>
+  window.matchMedia?.("(max-width: 820px), (pointer: coarse)").matches
+    ? mobileModelUrl
+    : desktopModelUrl;
 
 // cuánto refleja el entorno de estudio cada material (la piel casi nada para no
 // lavar su color; los ojos mucho, para que la córnea tenga catchlights)
@@ -103,7 +112,7 @@ const Character3D = ({ onReady }) => {
     let disposed = false;
     let announce = false;
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
-      modelUrl,
+      pickModelUrl(),
       (gltf) => {
         if (disposed) return;
         model = prepare(gltf, envTarget.texture);

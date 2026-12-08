@@ -31,6 +31,13 @@ export default defineConfig({
     },
     assetsInclude: /\.glb$/,
   },
+  performance: {
+    // Precarga las fuentes propias (src/fonts.css) para que lleguen a la vez que el CSS.
+    preload: {
+      type: 'all-assets',
+      include: [/latin-(standard|opsz)-normal\.[\w]+\.woff2$/],
+    },
+  },
   html: {
     template: './src/index.html',
     title: SEO.title,

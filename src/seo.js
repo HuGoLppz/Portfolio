@@ -28,7 +28,8 @@ export const SEO = {
   // Versión larga para el JSON-LD, donde no hay límite de longitud.
   longDescription:
     "Portfolio de Hugo López Sanz, desarrollador web en Segovia (España) orientado al análisis de datos. Técnico Superior en DAW con SQL, JavaScript, React, Java y PHP; estudiando en 42 Madrid y el Curso de Especialización en IA y Big Data. Disponible para prácticas y primer empleo.",
-  image: new URL("og-image.png", SITE_URL).href,
+  // JPG (~77 KB) en vez del PNG original (~241 KB), que se conserva como fuente.
+  image: new URL("og-image.jpg", SITE_URL).href,
   imageAlt: `${profile.name}, desarrollador web orientado al análisis de datos`,
 };
 
