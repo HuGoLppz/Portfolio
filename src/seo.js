@@ -5,8 +5,10 @@ import { CONTACT, getPortfolio } from "./Data/portfolio.js";
 // Dominio canónico: canonical, Open Graph, JSON-LD, robots.txt y sitemap.xml salen de aquí.
 export const SITE_URL = "https://hugolppzdev.vercel.app/";
 
-// Fecha del build (AAAA-MM-DD): lastmod del sitemap y dateModified del JSON-LD.
-export const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Momento del build en ISO 8601 con zona horaria (lo que pide Google para dateModified);
+// el sitemap usa solo la fecha.
+export const BUILD_TIME = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
+export const BUILD_DATE = BUILD_TIME.slice(0, 10);
 
 const es = getPortfolio("es");
 const { profile } = es;
@@ -60,7 +62,7 @@ const jsonLd = {
       name: SEO.title,
       description: SEO.longDescription,
       inLanguage: "es",
-      dateModified: BUILD_DATE,
+      dateModified: BUILD_TIME,
       primaryImageOfPage: { "@id": `${SITE_URL}#image` },
       isPartOf: { "@id": `${SITE_URL}#website` },
       mainEntity: { "@id": `${SITE_URL}#person` },
