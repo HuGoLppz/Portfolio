@@ -23,6 +23,7 @@ const Projects = ({ content }) => {
             className="project"
             as="article"
             delay={(i % 2) * 90}
+            tilt={1.2}
           >
             <div className="project__top">
               <span className="project__focus">
