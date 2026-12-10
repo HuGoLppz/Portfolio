@@ -1,5 +1,6 @@
 import Reveal from "../Common/Reveal";
 import SectionHead from "../Common/SectionHead";
+import Timeline from "../Common/Timeline";
 
 // Misma línea de tiempo que Formación (clases tl__*), con la lista de tareas.
 const Experience = ({ content }) => {
@@ -14,7 +15,7 @@ const Experience = ({ content }) => {
           lead={experience.lead}
         />
 
-        <div className="timeline">
+        <Timeline>
           {experience.items.map((item, i) => (
             <Reveal
               key={item.role + item.company}
@@ -53,7 +54,7 @@ const Experience = ({ content }) => {
               </article>
             </Reveal>
           ))}
-        </div>
+        </Timeline>
       </div>
     </section>
   );
