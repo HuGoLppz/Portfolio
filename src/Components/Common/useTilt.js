@@ -1,11 +1,5 @@
 import { useEffect } from "react";
 
-/*
-  Inclinación 3D ligera que sigue al cursor.
-  Escribe --rx / --ry (grados) y --mx / --my (posición del puntero en %)
-  sobre el elemento; el CSS decide qué hacer con ellas.
-  Solo se activa con ratón (hover + puntero fino) y sin reduced-motion.
-*/
 const useTilt = (ref, max = 0) => {
   useEffect(() => {
     const element = ref.current;

@@ -1,12 +1,7 @@
-// Datos SEO generados en build (rsbuild.config.js → plantilla index.html).
-// Se derivan de portfolio.js para que el HTML estático no se desincronice del contenido.
 import { CONTACT, getPortfolio } from "./Data/portfolio.js";
 
-// Dominio canónico: canonical, Open Graph, JSON-LD, robots.txt y sitemap.xml salen de aquí.
 export const SITE_URL = "https://hugolppzdev.vercel.app/";
 
-// Momento del build en ISO 8601 con zona horaria (lo que pide Google para dateModified);
-// el sitemap usa solo la fecha.
 export const BUILD_TIME = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
 export const BUILD_DATE = BUILD_TIME.slice(0, 10);
 
@@ -22,18 +17,14 @@ const escape = (value) =>
 
 export const SEO = {
   title: `${profile.name} · Desarrollador web orientado al análisis de datos`,
-  // Meta description y Open Graph: ≤160 caracteres para que Google no la corte.
   description:
     "Hugo López Sanz, desarrollador web en Segovia orientado al análisis de datos: SQL, JavaScript, React, Java y PHP. Disponible para prácticas y primer empleo.",
-  // Versión larga para el JSON-LD, donde no hay límite de longitud.
   longDescription:
     "Portfolio de Hugo López Sanz, desarrollador web en Segovia (España) orientado al análisis de datos. Técnico Superior en DAW con SQL, JavaScript, React, Java y PHP; estudiando en 42 Madrid y el Curso de Especialización en IA y Big Data. Disponible para prácticas y primer empleo.",
-  // JPG (~77 KB) en vez del PNG original (~241 KB), que se conserva como fuente.
   image: new URL("og-image.jpg", SITE_URL).href,
   imageAlt: `${profile.name}, desarrollador web orientado al análisis de datos`,
 };
 
-// Solo lo terminado cuenta como titulación o centro de procedencia.
 const completed = es.education.items.filter((item) => item.status === "done");
 
 const jsonLd = {
@@ -106,11 +97,8 @@ const jsonLd = {
   ],
 };
 
-// `<` escapado para que ningún texto pueda cerrar el <script>.
 export const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
-// Contenido estático dentro de #root: lo leen buscadores y previsualizadores sin JS.
-// React lo sustituye al montar, y mientras carga queda oculto por html.is-loading.
 export const staticContent = `
       <header>
         <h1>${escape(profile.name)}</h1>
@@ -176,7 +164,6 @@ export const staticContent = `
         </section>
       </main>`;
 
-// Se generan en el build (rsbuild.config.js) para que nunca apunten a un dominio viejo.
 export const robotsTxt = `User-agent: *
 Allow: /
 

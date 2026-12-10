@@ -11,7 +11,6 @@ const Hero = ({ content, onCharacterReady }) => {
   const { hero, profile } = content;
   const nameRef = useRef(null);
 
-  // Al hacer scroll, el título se desliza y encoge hasta la marca de la barra de navegación.
   useEffect(() => {
     const name = nameRef.current;
     const brand = document.querySelector(".nav__brand");

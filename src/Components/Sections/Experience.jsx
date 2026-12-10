@@ -2,7 +2,6 @@ import Reveal from "../Common/Reveal";
 import SectionHead from "../Common/SectionHead";
 import Timeline from "../Common/Timeline";
 
-// Misma línea de tiempo que Formación (clases tl__*), con la lista de tareas.
 const Experience = ({ content }) => {
   const { experience } = content;
 

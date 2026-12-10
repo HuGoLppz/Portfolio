@@ -10,7 +10,6 @@ import "./App.css";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
-    {/* Visitas y Core Web Vitals reales (panel de Vercel → Analytics / Speed Insights) */}
     <Analytics />
     <SpeedInsights />
   </React.StrictMode>

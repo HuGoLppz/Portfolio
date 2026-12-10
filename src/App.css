@@ -1,9 +1,4 @@
 
-/* ------------------------------------------------------------------
-   Granito, tinta azul, agua (base) y dorado (en aprendizaje).
-   La decoración son unas curvas de nivel vivas (HeroContours.jsx).
-------------------------------------------------------------------- */
-
 :root {
   --bg: #e6e8e3;
   --surface: #f1f2ee;
@@ -82,9 +77,6 @@ body.is-locked {
   overflow: hidden;
 }
 
-/* Barra de scroll: carril con filete fino (como las reglas de las secciones),
-   pulgar recto en tinta que se vuelve dorado al usarlo. Sigue al tema. */
-
 ::-webkit-scrollbar {
   width: 16px;
   height: 16px;
@@ -117,8 +109,6 @@ body.is-locked {
   background: var(--bg);
 }
 
-/* Firefox no admite los pseudo-elementos: usa las propiedades estándar.
-   (En Chromium no se aplican, porque anularían el estilo de arriba.) */
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-color: var(--muted) var(--bg);
@@ -198,10 +188,6 @@ p {
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 5vw, 2.25rem);
 }
-
-/* ------------------------------------------------------------------
-   Navegación
-------------------------------------------------------------------- */
 
 .nav {
   position: fixed;
@@ -338,10 +324,6 @@ p {
   color: var(--water);
 }
 
-/* ------------------------------------------------------------------
-   Hero: fondo crepúsculo con curvas de nivel
-------------------------------------------------------------------- */
-
 .hero {
   position: relative;
   background: var(--dusk);
@@ -395,8 +377,6 @@ p {
   gap: 0.8rem;
 }
 
-/* Ficha de perfil */
-
 .card--profile {
   width: 100%;
 }
@@ -423,8 +403,6 @@ p {
   font-size: 1.02rem;
   line-height: 1.35;
 }
-
-/* Curvas de nivel vivas (HeroContours.jsx): salen por el borde y se desvanecen hacia el texto */
 
 .hero__art {
   position: absolute;
@@ -482,8 +460,6 @@ p {
   vector-effect: non-scaling-stroke;
 }
 
-/* Personaje de fondo; los ojos se animarán más adelante */
-
 .hero__character {
   position: absolute;
   right: clamp(0%, 6vw, 12%);
@@ -535,10 +511,6 @@ p {
   }
 }
 
-/* ------------------------------------------------------------------
-   Botones
-------------------------------------------------------------------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -589,10 +561,6 @@ p {
   cursor: not-allowed;
 }
 
-/* ------------------------------------------------------------------
-   Secciones: título fijo a la izquierda, contenido a la derecha
-------------------------------------------------------------------- */
-
 .section {
   padding: clamp(4rem, 9vw, 7rem) 0;
   border-top: 1px solid var(--line);
@@ -640,14 +608,9 @@ p {
   max-width: 24rem;
 }
 
-/* Reveal queda como contenedor neutro: el movimiento se reserva para el hero */
 .reveal {
   opacity: 1;
 }
-
-/* ------------------------------------------------------------------
-   Sobre mí
-------------------------------------------------------------------- */
 
 .about__text {
   display: grid;
@@ -694,10 +657,6 @@ p {
   max-width: 34rem;
 }
 
-/* ------------------------------------------------------------------
-   Formación: línea con nodos en arco
-------------------------------------------------------------------- */
-
 .timeline {
   position: relative;
   display: grid;
@@ -738,8 +697,6 @@ p {
   background: var(--surface);
 }
 
-/* Línea viva (Timeline.jsx): solo con JS y sin reduced-motion.
-   La línea de agua crece con --tl-progress y los nodos se encienden al pasar. */
 .timeline--live::after {
   content: "";
   position: absolute;
@@ -891,10 +848,6 @@ p {
   color: var(--ink-2);
 }
 
-/* ------------------------------------------------------------------
-   Skills: sillares sólidos (base) y huecos dorados (en aprendizaje)
-------------------------------------------------------------------- */
-
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -981,10 +934,6 @@ p {
   border: 1.5px dashed var(--gold);
 }
 
-/* ------------------------------------------------------------------
-   Proyectos: filas editoriales, sin tarjetas
-------------------------------------------------------------------- */
-
 .projects {
   border-top: 2px solid var(--ink);
 }
@@ -1024,10 +973,6 @@ p {
 .is-empty {
   color: var(--muted);
 }
-
-/* ------------------------------------------------------------------
-   Contacto
-------------------------------------------------------------------- */
 
 .contact {
   border-top: 2px solid var(--ink);
@@ -1094,7 +1039,7 @@ a.contact__card:hover .contact__value {
 }
 
 .cta::before {
-  display: none; /* solo tablet/móvil */
+  display: none;
   content: "";
   position: absolute;
   right: -20%;
@@ -1128,10 +1073,6 @@ a.contact__card:hover .contact__value {
   gap: 0.8rem;
 }
 
-/* ------------------------------------------------------------------
-   Pie
-------------------------------------------------------------------- */
-
 .footer {
   position: relative;
   padding: 3rem 0 2rem;
@@ -1150,11 +1091,6 @@ a.contact__card:hover .contact__value {
   color: var(--muted);
 }
 
-/* ------------------------------------------------------------------
-   Responsive
-------------------------------------------------------------------- */
-
-/* Tablet */
 @media (max-width: 960px) {
   .cta::before {
     display: block;
@@ -1224,7 +1160,6 @@ a.contact__card:hover .contact__value {
   }
 }
 
-/* Móvil: párrafos justificados */
 @media (max-width: 560px) {
   :root {
     --nav-h: 56px;
@@ -1372,12 +1307,6 @@ a.contact__card:hover .contact__value {
   }
 }
 
-/* ------------------------------------------------------------------
-   Hover en Skills y Proyectos: elevación + inclinación que sigue al cursor
-   (useTilt escribe --rx/--ry/--mx/--my) y un foco de luz suave.
-   Chips de skills: entrada escalonada cuando la fila entra en pantalla.
-------------------------------------------------------------------- */
-
 .skillcard,
 .project {
   --rx: 0deg;
@@ -1462,7 +1391,6 @@ a.contact__card:hover .contact__value {
   }
 }
 
-/* Teclado: misma elevación (sin inclinación) al enfocar dentro */
 .project:focus-within {
   --lift: -4px;
   border-bottom-color: var(--water);
@@ -1518,12 +1446,6 @@ a.contact__card:hover .contact__value {
     transition: none !important;
   }
 }
-
-/* ------------------------------------------------------------------
-   Pantalla de carga: el loader vive inline en index.html para pintarse el primero.
-   Mientras html.is-loading, la página queda oculta y sus animaciones de
-   entrada no arrancan hasta que se retira la clase.
-------------------------------------------------------------------- */
 
 html.is-loading #root {
   visibility: hidden;

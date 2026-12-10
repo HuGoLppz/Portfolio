@@ -1,14 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/*
-  Curvas de nivel vivas: cada isohipsa respira con unos pocos armónicos cuyo
-  desfase crece de curva en curva, y todo el conjunto describe una órbita
-  circular lenta (cada curva con su retraso). Un punto dorado recorre la curva
-  de agua, como un marcador de levantamiento topográfico. No hay interacción
-  con el cursor: se mueve solo. Los parámetros están elegidos para que las
-  curvas no se crucen nunca entre sí (comprobado numéricamente).
-*/
-
 const CX = 550;
 const CY = 450;
 const RINGS = 22;
@@ -17,11 +8,10 @@ const TAU = Math.PI * 2;
 const WATER_RING = 14;
 const INDEX_EVERY = 5;
 const ORBIT_RADIUS = 30;
-const ORBIT_SPEED = 0.12; // rad/s
+const ORBIT_SPEED = 0.12;
 const ORBIT_LAG = 0.12;
 const PHASE_LAG = 0.06;
 
-// [frecuencia angular, amplitud relativa, fase, velocidad rad/s]
 const HARMONICS = [
   [2, 0.085, 0.7, 0.05],
   [3, 0.055, 2.1, -0.035],
@@ -29,8 +19,6 @@ const HARMONICS = [
   [7, 0.014, 1.3, -0.045],
 ];
 
-// Bolitas doradas extra: [curva, velocidad angular, fase inicial, radio]
-// Velocidades con signo distinto para que unas giren en sentido contrario.
 const ORBITERS = [
   [4, 0.19, 1.2, 2.8],
   [7, -0.14, 3.6, 3.2],

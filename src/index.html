@@ -36,13 +36,10 @@
 
     <script type="application/ld+json"><%= jsonLd %></script>
 
-    <!-- Identidad: enlaza los perfiles propios con esta web -->
     <link rel="me" href="https://github.com/HuGoLppz" />
     <link rel="me" href="https://www.linkedin.com/in/hugolopezsanz" />
 
-    <!-- Fuentes: alojadas en el propio dominio (src/fonts.css) y precargadas por Rsbuild -->
     <style>
-      /* Loader inline: se pinta antes de que descargue nada más (JS, CSS, fuentes, modelo 3D). */
       html {
         --b-bg: #e6e8e3;
         --b-ink: #475960;
@@ -162,7 +159,6 @@
     <div id="root"><%= staticContent %>
     </div>
     <script>
-      /* Mismas curvas de nivel vivas que HeroContours.jsx */
       (function () {
         var NS = "http://www.w3.org/2000/svg";
         var CX = 550,
@@ -177,8 +173,6 @@
           [5, 0.03, 4, 0.06],
           [7, 0.014, 1.3, -0.045],
         ];
-        // Bolitas que orbitan, iguales que ORBITERS en HeroContours.jsx:
-        // [curva, velocidad angular, fase inicial, radio]
         var ORBITERS = [
           [4, 0.19, 1.2, 2.8],
           [7, -0.14, 3.6, 3.2],

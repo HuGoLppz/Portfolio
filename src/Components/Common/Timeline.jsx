@@ -1,11 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Línea de tiempo que se "dibuja" con el scroll: la línea de color crece
-// hasta la altura de lectura (ANCHOR) y cada nodo se enciende al alcanzarlo.
-// Un IntersectionObserver activa el seguimiento solo mientras la línea está
-// en pantalla. Con prefers-reduced-motion se queda dibujada y encendida.
-
-const ANCHOR = 0.6; // fracción del alto de la ventana donde "va" el lápiz
+const ANCHOR = 0.6;
 
 const Timeline = ({ children, className = "" }) => {
   const ref = useRef(null);
@@ -56,7 +51,7 @@ const Timeline = ({ children, className = "" }) => {
       active = false;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      update(); // deja el estado final correcto al salir
+      update();
     };
 
     const observer = new IntersectionObserver(

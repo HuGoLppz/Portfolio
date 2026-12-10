@@ -1,13 +1,3 @@
-/*
-  Fuentes servidas desde el propio dominio (antes venían de Google Fonts).
-  Archivos de @fontsource-variable; mismos ejes que se pedían a Google:
-  - Bricolage Grotesque: opsz + wdth + wght ("standard")
-  - Newsreader: opsz + wght, normal e itálica
-  Solo latin (español e inglés) y latin-ext por si aparece algún carácter raro:
-  el navegador descarga cada archivo únicamente si la página usa su unicode-range.
-  Los archivos latin se precargan desde rsbuild.config.js (performance.preload).
-*/
-
 @font-face {
   font-family: "Bricolage Grotesque";
   font-style: normal;

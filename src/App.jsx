@@ -49,7 +49,6 @@ function App() {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // El HTML trae título y descripción SEO en español; al cambiar a inglés se traducen.
   const seoDefaults = useRef(null);
   useEffect(() => {
     const description = document.querySelector('meta[name="description"]');
@@ -69,7 +68,6 @@ function App() {
     );
   }, [locale, portfolio.profile.name]);
 
-  // Nada se muestra hasta que carguen recursos de la página, fuentes y modelo 3D.
   useEffect(() => {
     const f = flags.current;
     check.current = () => {
@@ -92,7 +90,7 @@ function App() {
     fonts.catch(() => {}).then(mark("fonts"));
 
     check.current();
-    const fallback = setTimeout(() => setReady(true), 8000); // por si algo no responde
+    const fallback = setTimeout(() => setReady(true), 8000);
     return () => clearTimeout(fallback);
   }, []);
 
@@ -105,7 +103,6 @@ function App() {
     return () => clearTimeout(t);
   }, [ready]);
 
-  // Enlaces internos (#seccion): desplazan sin escribir el ancla en la URL.
   useEffect(() => {
     const scrollToId = (id) => {
       const target = id && document.getElementById(id);
@@ -129,8 +126,6 @@ function App() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  // Si llega un ancla en la URL (al entrar con /#proyectos o al cambiarla a mano),
-  // se va a la sección y se limpia la URL.
   useEffect(() => {
     if (!ready) return undefined;
     const consumeHash = () => {

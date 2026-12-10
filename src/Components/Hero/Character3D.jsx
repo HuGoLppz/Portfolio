@@ -2,34 +2,17 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-// Versiones comprimidas generadas con `npm run compress-model` a partir de
-// character_realistic.glb, que sigue siendo el original editable:
-// - min: meshopt + texturas WebP 2K (escritorio)
-// - mobile: geometría simplificada + texturas WebP 1K (pantallas pequeñas / táctiles)
 import desktopModelUrl from "../../assets/character_realistic.min.glb";
 import mobileModelUrl from "../../assets/character_realistic.mobile.glb";
 import { createStudioEnvironment } from "./studioEnvironment.js";
 
-/*
-  Personaje 3D cargado desde character_realistic.glb: versión 3D de character.png
-  con el pelo de "Hair 2.obj", las zapatillas Air Jordan 4 University Blue y la
-  cara refinada (párpados, labios, orejas, piel con micro-relieve, ojos con iris
-  y córnea, cejas y pestañas de pelos individuales). Viene separado por partes y
-  materiales (piel, ojos, pelo, sudadera, vaqueros, zapatillas…) y con un
-  esqueleto de 3 huesos (Root > Neck > Head); el cursor mueve cuello y cabeza
-  con suavidad.
-*/
-
 const MODEL_HEIGHT = 6.2;
 
-// En móviles y tablets se descarga la versión ligera (~1,7 MB en vez de ~4,3 MB).
 const pickModelUrl = () =>
   window.matchMedia?.("(max-width: 820px), (pointer: coarse)").matches
     ? mobileModelUrl
     : desktopModelUrl;
 
-// cuánto refleja el entorno de estudio cada material (la piel casi nada para no
-// lavar su color; los ojos mucho, para que la córnea tenga catchlights)
 const ENV_INTENSITY = { skin: 0.3, eyes: 1.2, hair: 0.55, hair_fibers: 0.5, brow_hair: 0.5 };
 
 const prepare = (gltf, envTexture) => {
@@ -38,7 +21,7 @@ const prepare = (gltf, envTexture) => {
   const neck = scene.getObjectByName("Neck");
   const head = scene.getObjectByName("Head");
   scene.traverse((o) => {
-    if (o.isSkinnedMesh) o.frustumCulled = false; // la cabeza gira: se evita el recorte por caja
+    if (o.isSkinnedMesh) o.frustumCulled = false;
     const k = o.isMesh && ENV_INTENSITY[o.material.name];
     if (k) {
       o.material.envMap = envTexture;
@@ -46,7 +29,6 @@ const prepare = (gltf, envTexture) => {
     }
   });
 
-  // colocar: pies en y=0, centrado en x/z, altura MODEL_HEIGHT
   const box = new THREE.Box3().setFromObject(scene);
   const k = MODEL_HEIGHT / (box.max.y - box.min.y);
   const holder = new THREE.Group();
@@ -73,7 +55,7 @@ const Character3D = ({ onReady }) => {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
-      onReadyRef.current?.(); // sin WebGL: el contenedor queda vacío
+      onReadyRef.current?.();
       return undefined;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -81,7 +63,6 @@ const Character3D = ({ onReady }) => {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    // reflejos de estudio (catchlights de la córnea, brillo del pelo y de los labios)
     const envTarget = createStudioEnvironment(renderer);
     scene.environment = envTarget.texture;
     scene.environmentIntensity = 0.5;
@@ -89,8 +70,6 @@ const Character3D = ({ onReady }) => {
     camera.position.set(0, 3.2, 17);
     camera.lookAt(0, 3.1, 0);
 
-    // luces: principal cálida desde la izquierda del espectador (como en la ilustración), relleno frontal
-    // suave y contraluces azul y cálido para recortar la silueta
     scene.add(new THREE.HemisphereLight("#fff6ee", "#9a8478", 1.7));
     const key = new THREE.DirectionalLight("#fff1e2", 2.5);
     key.position.set(-4, 6, 8);
@@ -117,7 +96,7 @@ const Character3D = ({ onReady }) => {
         if (disposed) return;
         model = prepare(gltf, envTarget.texture);
         scene.add(model.holder);
-        announce = true; // se avisa tras el primer fotograma con el modelo
+        announce = true;
       },
       undefined,
       () => onReadyRef.current?.(),
@@ -177,7 +156,6 @@ const Character3D = ({ onReady }) => {
       gaze.y += (target.y - gaze.y) * k;
 
       if (model) {
-        // reparto del giro: cuerpo < cuello < cabeza
         model.holder.rotation.y = gaze.x * 0.1;
         model.neck.rotation.y = gaze.x * 0.25;
         model.neck.rotation.x = gaze.y * 0.12;
@@ -205,7 +183,6 @@ const Character3D = ({ onReady }) => {
       scene.traverse((o) => {
         if (o.isMesh) {
           o.geometry.dispose();
-          // las texturas (piel, ojos, zapatillas) no se liberan con el material
           for (const value of Object.values(o.material)) if (value?.isTexture) value.dispose();
           o.material.dispose();
         }

@@ -10,7 +10,6 @@ import {
   staticContent,
 } from './src/seo.js';
 
-/** Emite robots.txt y sitemap.xml generados desde src/seo.js. */
 const pluginSeoFiles = () => ({
   name: 'seo-files',
   /** @param {import('@rsbuild/core').RsbuildPluginAPI} api */
@@ -22,7 +21,6 @@ const pluginSeoFiles = () => ({
   },
 });
 
-// Docs: https://rsbuild.rs/config/
 export default defineConfig({
   plugins: [pluginReact(), pluginSeoFiles()],
   source: {
@@ -32,7 +30,6 @@ export default defineConfig({
     assetsInclude: /\.glb$/,
   },
   performance: {
-    // Precarga las fuentes propias (src/fonts.css) para que lleguen a la vez que el CSS.
     preload: {
       type: 'all-assets',
       include: [/latin-(standard|opsz)-normal\.[\w]+\.woff2$/],

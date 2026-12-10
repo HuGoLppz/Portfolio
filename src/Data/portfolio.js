@@ -4,7 +4,6 @@ export const CONTACT = {
   email: "hugolopezsanz08@gmail.com",
   linkedin: "https://www.linkedin.com/in/hugolopezsanz",
   github: "https://github.com/HuGoLppz",
-  // Servido desde public/. Versión sin número de teléfono.
   cv: "/cv-hugo-lopez-sanz.pdf",
   cvFileName: "CV-Hugo-Lopez-Sanz.pdf",
 };
@@ -548,7 +547,6 @@ export const PORTFOLIO = { es, en };
 export const getPortfolio = (locale = DEFAULT_LOCALE) =>
   PORTFOLIO[locale] ?? PORTFOLIO[DEFAULT_LOCALE];
 
-// Aliases maintained temporarily while components are migrated to PORTFOLIO.
 export const profileES = es.profile;
 export const profileEN = en.profile;
 export const EDUCATION_ES = es.education.items;

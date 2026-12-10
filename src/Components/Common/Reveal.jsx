@@ -20,7 +20,6 @@ const Reveal = ({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Variable en vez de transition-delay inline: así no retrasa el hover
             element.style.setProperty("--reveal-delay", `${delay}ms`);
             element.classList.add("is-in");
             observer.unobserve(element);
