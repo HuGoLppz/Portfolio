@@ -1,6 +1,7 @@
 import Icon from "../Common/Icon";
 import Reveal from "../Common/Reveal";
 import SectionHead from "../Common/SectionHead";
+import Timeline from "../Common/Timeline";
 const Education = ({ content }) => {
   const { education } = content;
 
@@ -13,7 +14,7 @@ const Education = ({ content }) => {
         lead={education.lead}
       />
 
-      <div className="timeline">
+      <Timeline>
         {education.items.map((item, i) => (
           <Reveal
             key={item.title}
@@ -61,7 +62,7 @@ const Education = ({ content }) => {
             </article>
           </Reveal>
         ))}
-      </div>
+      </Timeline>
     </div>
   </section>
   );

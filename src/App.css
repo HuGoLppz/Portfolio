@@ -738,6 +738,80 @@ p {
   background: var(--surface);
 }
 
+/* Línea viva (Timeline.jsx): solo con JS y sin reduced-motion.
+   La línea de agua crece con --tl-progress y los nodos se encienden al pasar. */
+.timeline--live::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--water), var(--water) calc(100% - 3rem), transparent);
+  transform: scaleY(var(--tl-progress, 0));
+  transform-origin: top;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.timeline--live .tl__node {
+  z-index: 1;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  transform: scale(0.72);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.section--alt .timeline--live .tl__node {
+  background: var(--surface);
+}
+
+.timeline--live .tl.is-lit .tl__node {
+  background: var(--water);
+  border-color: var(--water);
+  transform: scale(1);
+  animation: tl-ping 0.9s ease-out;
+}
+
+.timeline--live .tl__node--next {
+  border-style: dashed;
+}
+
+.timeline--live .tl.is-lit .tl__node--next {
+  background: var(--bg);
+  border-color: var(--gold);
+  animation: tl-ping-gold 2.6s ease-out infinite;
+}
+
+.section--alt .timeline--live .tl.is-lit .tl__node--next {
+  background: var(--surface);
+}
+
+@keyframes tl-ping {
+  from {
+    box-shadow: 0 0 0 0 var(--water-soft), 0 0 0 0 var(--water);
+  }
+  40% {
+    box-shadow: 0 0 0 10px var(--water-soft), 0 0 0 1px transparent;
+  }
+  to {
+    box-shadow: 0 0 0 16px transparent, 0 0 0 0 transparent;
+  }
+}
+
+@keyframes tl-ping-gold {
+  from {
+    box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.45);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 12px rgba(217, 164, 65, 0);
+  }
+}
+
 .tl__top {
   display: flex;
   flex-wrap: wrap;
