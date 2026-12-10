@@ -1372,6 +1372,135 @@ a.contact__card:hover .contact__value {
   }
 }
 
+/* ------------------------------------------------------------------
+   Hover en Skills y Proyectos: elevación + inclinación que sigue al cursor
+   (useTilt escribe --rx/--ry/--mx/--my) y un foco de luz suave.
+   Chips de skills: entrada escalonada cuando la fila entra en pantalla.
+------------------------------------------------------------------- */
+
+.skillcard,
+.project {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --lift: 0px;
+  position: relative;
+  isolation: isolate;
+  transform: perspective(1400px) translateY(var(--lift)) rotateX(var(--rx))
+    rotateY(var(--ry));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.skillcard::before,
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  border-radius: 4px;
+  background: radial-gradient(
+    32rem circle at var(--mx) var(--my),
+    var(--water-soft),
+    transparent 70%
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.skillcard__ico {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project h3 {
+  transition: color 0.3s ease;
+}
+
+.chip {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skillcard:hover,
+  .project:hover {
+    --lift: -4px;
+    border-bottom-color: var(--water);
+    transition:
+      transform 0.18s ease-out,
+      border-color 0.3s ease;
+  }
+
+  .skillcard:hover::before,
+  .project:hover::before {
+    opacity: 1;
+  }
+
+  .skillcard:hover .skillcard__ico {
+    transform: rotate(-8deg) scale(1.15);
+  }
+
+  .project:hover h3:not(.is-empty) {
+    color: var(--water);
+  }
+
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--water);
+  }
+
+  .chip--learning:hover {
+    border-color: var(--gold);
+    background: rgba(217, 164, 65, 0.12);
+  }
+}
+
+/* Teclado: misma elevación (sin inclinación) al enfocar dentro */
+.project:focus-within {
+  --lift: -4px;
+  border-bottom-color: var(--water);
+}
+
+.project:focus-within::before {
+  opacity: 1;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skillcard:not(.is-in) .chip {
+    opacity: 0;
+  }
+
+  .skillcard.is-in .chip {
+    animation: chip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 120ms + var(--i, 0) * 45ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillcard,
+  .project {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__art,
   .hero__character {

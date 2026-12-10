@@ -31,6 +31,7 @@ const Skills = ({ content }) => {
             key={category.group}
             className="skillcard"
             delay={i * 90}
+            tilt={1.5}
           >
             <div className="skillcard__head">
               <span className="skillcard__ico" aria-hidden="true">
@@ -41,7 +42,7 @@ const Skills = ({ content }) => {
             </div>
 
             <ul className="chips">
-              {category.items.map((skill) => (
+              {category.items.map((skill, k) => (
                 <li
                   className={
                     "chip" +
@@ -50,6 +51,7 @@ const Skills = ({ content }) => {
                       : "")
                   }
                   key={skill.name}
+                  style={{ "--i": k }}
                   aria-label={
                     skill.name +
                     (skill.level === "learning"
