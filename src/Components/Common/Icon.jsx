@@ -13,7 +13,11 @@ const Icon = ({ name, size = 18 }) => {
 
     moon: <path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z" />,
 
-    arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+    arrow: (
+      <g className="icon__arrow">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </g>
+    ),
 
     mail: (
       <>
@@ -64,7 +68,14 @@ const Icon = ({ name, size = 18 }) => {
 
     trend: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
 
-    download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
+    download: (
+      <>
+        <g className="icon__arrow">
+          <path d="M12 4v11M7 10l5 5 5-5" />
+        </g>
+        <path d="M5 20h14" />
+      </>
+    ),
 
     pin: (
       <>
@@ -76,6 +87,7 @@ const Icon = ({ name, size = 18 }) => {
 
   return (
     <svg
+      className={`icon icon--${name}`}
       width={size}
       height={size}
       viewBox="0 0 24 24"

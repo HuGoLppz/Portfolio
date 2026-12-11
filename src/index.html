@@ -267,6 +267,7 @@
           if (!g.isConnected) return;
           t += Math.min(0.05, (now - last) / 1000 || 0);
           last = now;
+          window.__topoT = t;
           draw(t);
           requestAnimationFrame(tick);
         })(last);

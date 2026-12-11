@@ -31,7 +31,6 @@ const Skills = ({ content }) => {
             key={category.group}
             className="skillcard"
             delay={i * 90}
-            tilt={1.5}
           >
             <div className="skillcard__head">
               <span className="skillcard__ico" aria-hidden="true">
