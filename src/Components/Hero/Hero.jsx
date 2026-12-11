@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import Icon from "../Common/Icon";
 import { CONTACT } from "../../Data/portfolio";
 import Character3D from "./Character3D";
+import SplitWords from "../Common/SplitWords";
 
 const isPlaceholder = (value) => !value || value.trim().startsWith("[");
 
@@ -67,7 +68,9 @@ const Hero = ({ content, onCharacterReady }) => {
 
       <div className="wrap hero__grid">
         <div>
-          <h1 className="hero__name enter d2" ref={nameRef}>{profile.name}</h1>
+          <h1 className="hero__name" ref={nameRef}>
+            <SplitWords text={profile.name} />
+          </h1>
 
           <p className="hero__role enter d3">
             {profile.role} {hero.roleConnector} <b>{profile.focus}</b>
@@ -75,7 +78,7 @@ const Hero = ({ content, onCharacterReady }) => {
 
           <p className="hero__intro enter d4">{hero.intro}</p>
 
-          <div className="hero__cta enter d5">
+          <div className="hero__cta">
             <a className="btn btn--primary" href="#proyectos">
               {hero.viewProjects}
               
@@ -98,7 +101,7 @@ const Hero = ({ content, onCharacterReady }) => {
         </div>
 
         <aside
-          className="card--profile enter d6"
+          className="card--profile"
           aria-label={hero.profileCardLabel}
         >
           <dl className="spec">
@@ -108,8 +111,8 @@ const Hero = ({ content, onCharacterReady }) => {
               [hero.details.degree, profile.degree],
               [hero.details.focus, profile.focus],
               [hero.details.availability, profile.availability],
-            ].map(([key, value]) => (
-              <div className="spec__row" key={key}>
+            ].map(([key, value], i) => (
+              <div className="spec__row" key={key} style={{ "--i": i }}>
                 <dt className="spec__key">{key}</dt>
 
                 <dd

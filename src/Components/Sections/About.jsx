@@ -19,11 +19,11 @@ const About = ({ content }) => {
             ))}
           </Reveal>
 
-          <div className="pillars">
+          <Reveal className="pillars reveal--group rule-top">
             {about.pillars.map((p, i) => (
               <Reveal
                 key={p.title}
-                className="pillar"
+                className="pillar reveal--group stagger rule-bottom"
                 delay={i * 80}
               >
                 <span className="pillar__ico" aria-hidden="true">
@@ -36,7 +36,7 @@ const About = ({ content }) => {
                 </div>
               </Reveal>
             ))}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

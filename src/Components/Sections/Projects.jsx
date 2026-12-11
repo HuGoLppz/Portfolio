@@ -16,11 +16,11 @@ const Projects = ({ content }) => {
         lead={projects.lead}
       />
 
-      <div className="projects">
+      <Reveal className="projects reveal--group rule-top">
         {projects.items.map((project, i) => (
           <Reveal
             key={i}
-            className="project"
+            className="project reveal--group stagger rule-bottom"
             as="article"
             delay={(i % 2) * 90}
           >
@@ -93,7 +93,7 @@ const Projects = ({ content }) => {
             </div>
           </Reveal>
         ))}
-      </div>
+      </Reveal>
     </div>
   </section>
   );

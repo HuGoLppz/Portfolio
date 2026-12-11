@@ -18,12 +18,12 @@ const Experience = ({ content }) => {
           {experience.items.map((item, i) => (
             <Reveal
               key={item.role + item.company}
-              className="tl"
+              className="tl reveal--group"
               delay={i * 100}
             >
               <span className="tl__node" aria-hidden="true" />
 
-              <article className="tl__card">
+              <article className="tl__card stagger">
                 <div className="tl__top">
                   <h3>{item.role}</h3>
 

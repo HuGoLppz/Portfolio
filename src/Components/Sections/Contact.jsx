@@ -44,7 +44,7 @@ const Contact = ({ content }) => {
           lead={contactText.lead}
         />
 
-        <div className="contact">
+        <Reveal className="contact reveal--group rule-top">
           {items.map((contact, i) => {
             const empty = isPlaceholder(contact.value);
 
@@ -78,7 +78,7 @@ const Contact = ({ content }) => {
               <Reveal
                 key={contact.label}
                 as="a"
-                className="contact__card"
+                className="contact__card reveal--group stagger rule-bottom"
                 delay={i * 80}
                 href={contact.href}
                 target={
@@ -96,16 +96,16 @@ const Contact = ({ content }) => {
             ) : (
               <Reveal
                 key={contact.label}
-                className="contact__card"
+                className="contact__card reveal--group stagger rule-bottom"
                 delay={i * 80}
               >
                 {inner}
               </Reveal>
             );
           })}
-        </div>
+        </Reveal>
 
-        <Reveal className="cta">
+        <Reveal className="cta reveal--group reveal--unfold">
           <div>
             <h3>{contactText.ctaTitle}</h3>
             <p>{contactText.ctaText}</p>

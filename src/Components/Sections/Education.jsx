@@ -18,7 +18,7 @@ const Education = ({ content }) => {
         {education.items.map((item, i) => (
           <Reveal
             key={item.title}
-            className="tl"
+            className="tl reveal--group"
             delay={i * 100}
           >
             <span
@@ -29,7 +29,7 @@ const Education = ({ content }) => {
               aria-hidden="true"
             />
 
-            <article className="tl__card">
+            <article className="tl__card stagger">
               <div className="tl__top">
                 <h3>{item.title}</h3>
 

@@ -25,11 +25,11 @@ const Skills = ({ content }) => {
         </span>
       </Reveal>
 
-      <div className="skills">
+      <Reveal className="skills reveal--group rule-top">
         {skills.groups.map((category, i) => (
           <Reveal
             key={category.group}
-            className="skillcard"
+            className="skillcard reveal--group stagger rule-bottom"
             delay={i * 90}
           >
             <div className="skillcard__head">
@@ -79,7 +79,7 @@ const Skills = ({ content }) => {
             </ul>
           </Reveal>
         ))}
-      </div>
+      </Reveal>
     </div>
   </section>
   );
