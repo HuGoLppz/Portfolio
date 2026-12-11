@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 
 import Icon from "../Common/Icon";
 import { CONTACT } from "../../Data/portfolio";
-import HeroContours from "./HeroContours";
 import Character3D from "./Character3D";
 
 const isPlaceholder = (value) => !value || value.trim().startsWith("[");
@@ -64,8 +63,6 @@ const Hero = ({ content, onCharacterReady }) => {
 
   return (
     <section className="hero" id="inicio">
-      <HeroContours />
-
       <Character3D onReady={onCharacterReady} />
 
       <div className="wrap hero__grid">

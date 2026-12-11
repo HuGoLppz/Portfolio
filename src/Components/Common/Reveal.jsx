@@ -1,16 +1,13 @@
 import { useEffect, useRef } from "react";
-import useTilt from "./useTilt";
 
 const Reveal = ({
   children,
   delay = 0,
   as: Tag = "div",
   className = "",
-  tilt = 0,
   ...rest
 }) => {
   const ref = useRef(null);
-  useTilt(ref, tilt);
 
   useEffect(() => {
     const element = ref.current;

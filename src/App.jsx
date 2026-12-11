@@ -9,6 +9,7 @@ import Skills from "./Components/Sections/Skills.jsx";
 import Projects from "./Components/Sections/Projects.jsx";
 import Contact from "./Components/Sections/Contact.jsx";
 import Footer from "./Components/Layout/Footer.jsx";
+import TopoField from "./Components/Background/TopoField.jsx";
 import { DEFAULT_LOCALE, getPortfolio } from "./Data/portfolio.js";
 
 function App() {
@@ -151,6 +152,8 @@ function App() {
 
   return (
     <>
+      <TopoField ready={ready} />
+
       <Navbar
         content={portfolio}
         locale={locale}
