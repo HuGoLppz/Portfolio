@@ -113,7 +113,9 @@ const Navbar = ({ content, locale, theme, toggleTheme, toggleLocale }) => {
                   : navigation.languageSpanish
               }
             >
-              {locale === "es" ? "Es" : "En"}
+              <span lang={locale === "es" ? "en" : "es"}>
+                {locale === "es" ? "EN" : "ES"}
+              </span>
             </button>
 
             <button

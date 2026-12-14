@@ -6,6 +6,9 @@ import { CONTACT } from "../../Data/portfolio";
 const isPlaceholder = (value) =>
   !value || value.trim().startsWith("[");
 
+const shortUrl = (url) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 const Contact = ({ content }) => {
   const { contact: contactText } = content;
   const items = [
@@ -20,7 +23,7 @@ const Contact = ({ content }) => {
     {
       icon: "linkedin",
       label: contactText.labels.linkedin,
-      value: CONTACT.linkedin,
+      value: shortUrl(CONTACT.linkedin),
       href: isPlaceholder(CONTACT.linkedin)
         ? null
         : CONTACT.linkedin,
@@ -28,7 +31,7 @@ const Contact = ({ content }) => {
     {
       icon: "github",
       label: contactText.labels.github,
-      value: CONTACT.github,
+      value: shortUrl(CONTACT.github),
       href: isPlaceholder(CONTACT.github)
         ? null
         : CONTACT.github,

@@ -228,8 +228,7 @@ const es = {
   },
   projects: {
     kicker: "Proyectos",
-    title: "Trabajos en construcción",
-    lead: "Estoy preparando esta sección. Cada ficha se completará con el proyecto, su descripción y los enlaces al código.",
+    title: "Lo que he construido",
     viewProject: "Ver proyecto",
     repository: "GitHub",
     items: [
@@ -496,8 +495,7 @@ const en = {
   },
   projects: {
     kicker: "Projects",
-    title: "Work in progress",
-    lead: "I am preparing this section. Each card will include the project, its description, and links to the code.",
+    title: "What I've built",
     viewProject: "View project",
     repository: "GitHub",
     items: [

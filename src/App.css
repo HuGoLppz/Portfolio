@@ -12,7 +12,7 @@
 
   --water: #0a6c8a;
   --water-soft: rgba(10, 108, 138, 0.1);
-  --gold: #8f5f12;
+  --gold: #875910;
   --gold-fill: #d9a441;
 
   --dusk: #123240;
@@ -66,6 +66,28 @@
   --sheet: color-mix(in srgb, var(--surface) 78%, transparent);
 
   color-scheme: dark;
+}
+
+/* Light theme: the hero (and the nav and field drawn over it) takes the
+   paper tone of the rest of the page instead of the night sky. The contact
+   CTA keeps the night tokens on purpose, as the page's dark accent. */
+[data-theme="light"] :is(.hero, .nav, .topo__layer--dusk) {
+  --dusk: var(--bg);
+  --dusk-ink: var(--ink);
+  --dusk-ink-2: var(--ink-2);
+  --dusk-line: var(--line);
+  --dusk-water: var(--water);
+  --dusk-gold: var(--gold);
+}
+
+/* Same contour colours as the ground layer, so the sky and the ground
+   read as one field. */
+[data-theme="light"] .topo__layer--dusk {
+  --topo-line: inherit;
+  --topo-index: inherit;
+  --topo-water: inherit;
+  --topo-cross: inherit;
+  --topo-gold: inherit;
 }
 
 /* ------------------------------------------------------------------
@@ -873,6 +895,10 @@ main,
 .hero .btn--ghost:not(:disabled):hover,
 .cta .btn--ghost:not(:disabled):hover {
   background: rgba(237, 239, 233, 0.1);
+}
+
+[data-theme="light"] .hero .btn--ghost:not(:disabled):hover {
+  background: var(--water-soft);
 }
 
 .btn:disabled {
@@ -1769,8 +1795,21 @@ a.contact__card:hover .contact__ico {
     align-items: start;
   }
 
+  /* Narrow screens: the text spans the full width, so the character can't
+     stand behind it. It moves into the flow, after the profile card, with
+     its feet on the hero's bottom edge. */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .hero__character {
-    right: -12%;
+    position: relative;
+    order: 1;
+    right: auto;
+    width: min(78%, 20rem);
+    height: auto;
+    margin: 2rem auto -3.5rem;
   }
 
   .hero__intro {
@@ -1834,6 +1873,10 @@ a.contact__card:hover .contact__ico {
   .hero {
     padding-top: calc(var(--nav-h) + 2rem);
     padding-bottom: 3rem;
+  }
+
+  .hero__character {
+    margin-bottom: -3rem;
   }
 
   .hero__name {

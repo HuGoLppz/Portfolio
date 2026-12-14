@@ -13,7 +13,10 @@ import TopoField from "./Components/Background/TopoField.jsx";
 import { DEFAULT_LOCALE, getPortfolio } from "./Data/portfolio.js";
 
 function App() {
-  const [theme, setTheme] = useState("dark");
+  // index.html already resolved the saved or system theme before first paint.
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute("data-theme") || "dark",
+  );
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
   const [ready, setReady] = useState(false);
   const flags = useRef({ page: false, fonts: false, character: false });
@@ -23,20 +26,6 @@ function App() {
     check.current();
   }, []);
   const portfolio = getPortfolio(locale);
-
-  useEffect(() => {
-    let saved = null;
-
-    try {
-      saved = localStorage.getItem("hl-theme");
-    } catch {}
-
-    const prefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    setTheme(saved || (prefersDark ? "dark" : "light"));
-  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
