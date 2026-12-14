@@ -68,11 +68,12 @@
   color-scheme: dark;
 }
 
-/* Light theme: the hero (and the nav and field drawn over it) takes the
-   paper tone of the rest of the page instead of the night sky. The contact
-   CTA keeps the night tokens on purpose, as the page's dark accent. */
+/* Light theme: the hero (and the nav and field drawn over it) gets a
+   water-tinted paper sky instead of the night sky, so the page still changes
+   tone where the hero ends, as it does in the dark theme. The contact CTA
+   keeps the night tokens on purpose, as the page's dark accent. */
 [data-theme="light"] :is(.hero, .nav, .topo__layer--dusk) {
-  --dusk: var(--bg);
+  --dusk: color-mix(in srgb, var(--water) 8%, var(--bg));
   --dusk-ink: var(--ink);
   --dusk-ink-2: var(--ink-2);
   --dusk-line: var(--line);

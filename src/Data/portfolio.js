@@ -229,6 +229,7 @@ const es = {
   projects: {
     kicker: "Proyectos",
     title: "Lo que he construido",
+    lead: "Aplicaciones que he desarrollado para resolver necesidades concretas, desde la gestión de una empresa hasta las finanzas personales.",
     viewProject: "Ver proyecto",
     repository: "GitHub",
     items: [
@@ -496,6 +497,7 @@ const en = {
   projects: {
     kicker: "Projects",
     title: "What I've built",
+    lead: "Applications I have developed to meet real needs, from running a business to managing personal finances.",
     viewProject: "View project",
     repository: "GitHub",
     items: [
