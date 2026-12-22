@@ -67,7 +67,6 @@ const Navbar = ({ content, locale, theme, toggleTheme, toggleLocale }) => {
   }, [sections]);
 
   useEffect(() => {
-    document.body.classList.toggle("is-locked", open);
     lockScroll(open);
 
     const onKey = (event) => {

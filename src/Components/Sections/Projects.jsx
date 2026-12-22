@@ -1,14 +1,33 @@
-import Icon from "../Common/Icon";
+import { useEffect, useRef, useState } from "react";
+
 import Reveal from "../Common/Reveal";
 import SectionHead from "../Common/SectionHead";
+import ProjectDialog, { preloadShots } from "./ProjectDialog";
+
 const isPlaceholder = (value) =>
   !value || value.trim().startsWith("[");
 
 const Projects = ({ content }) => {
   const { projects } = content;
+  const [openId, setOpenId] = useState(null);
+  const openProject = projects.items.find(({ id }) => id === openId);
+  const section = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        preloadShots();
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-  <section className="section" id="proyectos">
+  <section className="section" id="proyectos" ref={section}>
     <div className="wrap">
       <SectionHead
         kicker={projects.kicker}
@@ -53,48 +72,28 @@ const Projects = ({ content }) => {
             </ul>
 
             <div className="project__foot">
-              {project.url ? (
-                <a
-                  className="btn btn--primary btn--sm"
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {projects.viewProject}
-                </a>
-              ) : (
-                <button
-                  className="btn btn--primary btn--sm"
-                  disabled
-                >
-                  {projects.viewProject}
-                </button>
-              )}
-
-              {project.repo ? (
-                <a
-                  className="btn btn--ghost btn--sm"
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="github" size={16} />
-                  {projects.repository}
-                </a>
-              ) : (
-                <button
-                  className="btn btn--ghost btn--sm"
-                  disabled
-                >
-                  <Icon name="github" size={16} />
-                  {projects.repository}
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                aria-haspopup="dialog"
+                onClick={() => setOpenId(project.id)}
+              >
+                {projects.viewProject}
+                <span className="sr-only">: {project.title}</span>
+              </button>
             </div>
           </Reveal>
         ))}
       </Reveal>
     </div>
+
+    {openProject && (
+      <ProjectDialog
+        project={openProject}
+        labels={projects.dialog}
+        onClose={() => setOpenId(null)}
+      />
+    )}
   </section>
   );
 };

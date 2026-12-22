@@ -231,23 +231,59 @@ const es = {
     title: "Lo que he construido",
     lead: "Aplicaciones que he desarrollado para resolver necesidades concretas, desde la gestión de una empresa hasta las finanzas personales.",
     viewProject: "Ver proyecto",
-    repository: "GitHub",
+    dialog: {
+      close: "Cerrar",
+      features: "Qué hace",
+      platforms: "Plataformas",
+      stack: "Tecnologías",
+      visit: "Abrir web",
+      repository: "GitHub",
+      privateRepository: "Repositorio privado",
+    },
     items: [
       {
+        id: "gestor-horarios",
         focus: "Aplicación para empresas",
         title: "Gestor de Horarios",
         description:
           "Aplicación que he desarrollado para que una empresa gestione los fichajes de sus empleados. Está pensada para que fichar forme parte natural del día a día, sin pasos de más.",
         tech: ["Control horario", "Fichajes", "Gestión de empleados"],
+        detail:
+          "Todo funciona en la red del propio local. Un servidor en su ordenador guarda los datos, sin servicios en la nube y sin necesidad de Internet.",
+        features: [
+          "Los empleados fichan entradas, salidas y pausas desde el móvil o en un punto de fichaje a pantalla completa, con su código.",
+          "Los encargados ven en directo quién trabaja, quién está en pausa y qué incidencias hay pendientes.",
+          "Los fichajes no se pueden borrar: cada corrección conserva el original, con su motivo y su responsable.",
+          "Los informes y los resúmenes mensuales se exportan a Excel y PDF.",
+          "Hay copias de seguridad automáticas y permisos distintos para administración, encargados y empleados.",
+        ],
+        platforms: "Windows 10 y 11, con aplicación web instalable en el móvil",
+        stack: ["Node.js", "Express", "Socket.IO", "SQLite", "React", "TypeScript", "Electron"],
+        shotAlt:
+          "Panel de Gestor de Horarios con el estado de cada empleado y los últimos fichajes, con datos de ejemplo.",
         url: "",
         repo: "",
       },
       {
+        id: "fintrack",
         focus: "Aplicación web",
         title: "FinTrack",
         description:
           "Aplicación web para gestionar ingresos y gastos personales y mantener un control sencillo de las finanzas.",
         tech: ["Finanzas", "Gestión personal"],
+        detail:
+          "Los datos se quedan en el dispositivo: no hay cuentas de usuario ni servidor, y funciona sin conexión. El mismo código se empaqueta para escritorio y para móvil.",
+        features: [
+          "Registra ingresos y gastos en varias cuentas, con el saldo de cada una.",
+          "Permite fijar presupuestos mensuales y objetivos de ahorro.",
+          "Gestiona movimientos recurrentes y salarios en 12 o 14 pagas.",
+          "Muestra informes con la evolución mensual, los gastos por categoría y la tasa de ahorro.",
+          "Importa y exporta movimientos en CSV y guarda copias de seguridad.",
+          "Cifra los datos con contraseña si se quiere, y en el móvil se desbloquea con huella o Face ID.",
+        ],
+        platforms: "Windows, macOS, Linux, Android e iOS",
+        stack: ["TypeScript", "React", "Electron", "Capacitor", "Rsbuild", "Vitest"],
+        shotAlt: "Pantalla de resumen de FinTrack con datos de ejemplo.",
         url: "",
         repo: "https://github.com/HuGoLppz/FinTrack",
       },
@@ -499,23 +535,59 @@ const en = {
     title: "What I've built",
     lead: "Applications I have developed to meet real needs, from running a business to managing personal finances.",
     viewProject: "View project",
-    repository: "GitHub",
+    dialog: {
+      close: "Close",
+      features: "What it does",
+      platforms: "Platforms",
+      stack: "Technologies",
+      visit: "Open website",
+      repository: "GitHub",
+      privateRepository: "Private repository",
+    },
     items: [
       {
+        id: "gestor-horarios",
         focus: "Business Application",
         title: "Gestor de Horarios",
         description:
           "An application I developed so that a company can manage its employees' clock-ins. It is designed to make clocking in a natural part of the working day, with no extra steps.",
         tech: ["Time Tracking", "Clock-ins", "Employee Management"],
+        detail:
+          "Everything runs on the venue's own network. A server on its computer stores the data, with no cloud services and no need for an Internet connection.",
+        features: [
+          "Employees record arrivals, departures, and breaks from their phone or at a full-screen clock-in point, using their code.",
+          "Managers see live who is working, who is on a break, and which incidents are pending.",
+          "Clock-ins cannot be deleted: every correction keeps the original, with its reason and the person responsible.",
+          "Reports and monthly summaries export to Excel and PDF.",
+          "Backups are automatic, and administrators, managers, and employees have different permissions.",
+        ],
+        platforms: "Windows 10 and 11, with an installable web app for phones",
+        stack: ["Node.js", "Express", "Socket.IO", "SQLite", "React", "TypeScript", "Electron"],
+        shotAlt:
+          "Gestor de Horarios dashboard with each employee's status and the latest clock-ins, showing sample data.",
         url: "",
         repo: "",
       },
       {
+        id: "fintrack",
         focus: "Web Application",
         title: "FinTrack",
         description:
           "Web application for managing personal income and expenses and keeping track of everyday finances.",
         tech: ["Finance", "Personal Management"],
+        detail:
+          "Data stays on the device: there are no user accounts and no server, and it works offline. The same code is packaged for desktop and mobile.",
+        features: [
+          "Records income and expenses across several accounts, with the balance of each one.",
+          "Lets you set monthly budgets and savings goals.",
+          "Handles recurring transactions and salaries paid in 12 or 14 instalments.",
+          "Shows reports with the monthly trend, spending by category, and savings rate.",
+          "Imports and exports transactions as CSV and keeps backups.",
+          "Encrypts the data with an optional password, and unlocks with a fingerprint or Face ID on mobile.",
+        ],
+        platforms: "Windows, macOS, Linux, Android, and iOS",
+        stack: ["TypeScript", "React", "Electron", "Capacitor", "Rsbuild", "Vitest"],
+        shotAlt: "FinTrack overview screen with sample data.",
         url: "",
         repo: "https://github.com/HuGoLppz/FinTrack",
       },

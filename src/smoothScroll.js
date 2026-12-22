@@ -21,7 +21,12 @@ export const scrollToElement = (element) => {
   lenis.scrollTo(element, { duration: 1.2, easing: easeInOut });
 };
 
-export const lockScroll = (locked) => (locked ? lenis.stop() : lenis.start());
+// While the mobile menu or a dialog is open, the page behind stays still.
+export const lockScroll = (locked) => {
+  document.body.classList.toggle("is-locked", locked);
+  if (locked) lenis.stop();
+  else lenis.start();
+};
 
 // The window "scroll" event arrives one frame late while Lenis animates.
 export const onScroll = (callback) => {
