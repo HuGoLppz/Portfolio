@@ -242,6 +242,38 @@ const es = {
     },
     items: [
       {
+        id: "insightflow",
+        focus: "Análisis de datos",
+        title: "InsightFlow",
+        description:
+          "Aplicación web para que una empresa analice sus ventas y sus clientes a partir de los archivos que ya exporta de su tienda online o su TPV.",
+        tech: ["Análisis de ventas", "Segmentación de clientes", "Machine Learning"],
+        detail:
+          "Cada archivo se convierte a un mismo modelo de datos, así que los análisis sirven para orígenes distintos. La he probado con Online Retail, un conjunto de datos público de UCI con más de 540.000 líneas de venta.",
+        features: [
+          "Importa archivos CSV y Excel con un asistente que sugiere qué es cada columna y muestra las incidencias antes de confirmar la carga.",
+          "Muestra ventas netas, pedidos, unidades e importe medio, con su evolución y la comparación con otros periodos.",
+          "Analiza las ventas por producto, categoría, país y región, y exporta las tablas a Excel y CSV.",
+          "Puntúa a los clientes con RFM y los agrupa en cuatro segmentos con K-Means.",
+          "Mantiene separados los datos de cada empresa, con permisos distintos según el rol de cada miembro.",
+        ],
+        platforms: "Web, en ordenador y móvil",
+        stack: [
+          "Python",
+          "FastAPI",
+          "pandas",
+          "scikit-learn",
+          "PostgreSQL",
+          "TypeScript",
+          "React",
+          "Docker",
+        ],
+        shotAlt:
+          "Panel general de InsightFlow con las ventas netas, los pedidos y la evolución por meses del conjunto de datos público Online Retail.",
+        url: "",
+        repo: "https://github.com/HuGoLppz/InsightFlow",
+      },
+      {
         id: "gestor-horarios",
         focus: "Aplicación para empresas",
         title: "Gestor de Horarios",
@@ -545,6 +577,38 @@ const en = {
       privateRepository: "Private repository",
     },
     items: [
+      {
+        id: "insightflow",
+        focus: "Data Analysis",
+        title: "InsightFlow",
+        description:
+          "Web application that lets a company analyse its sales and customers from the files it already exports from its online shop or point of sale.",
+        tech: ["Sales Analysis", "Customer Segmentation", "Machine Learning"],
+        detail:
+          "Every file is converted to the same data model, so the analyses work across different sources. I have tested it with Online Retail, a public UCI dataset with more than 540,000 sales lines.",
+        features: [
+          "Imports CSV and Excel files with an assistant that suggests what each column is and shows any issues before the import is confirmed.",
+          "Shows net sales, orders, units, and average order value, with their trend and a comparison with other periods.",
+          "Breaks sales down by product, category, country, and region, and exports the tables to Excel and CSV.",
+          "Scores customers with RFM and groups them into four segments with K-Means.",
+          "Keeps each company's data separate, with different permissions depending on each member's role.",
+        ],
+        platforms: "Web, on desktop and mobile",
+        stack: [
+          "Python",
+          "FastAPI",
+          "pandas",
+          "scikit-learn",
+          "PostgreSQL",
+          "TypeScript",
+          "React",
+          "Docker",
+        ],
+        shotAlt:
+          "InsightFlow dashboard with net sales, orders, and the monthly trend of the public Online Retail dataset.",
+        url: "",
+        repo: "https://github.com/HuGoLppz/InsightFlow",
+      },
       {
         id: "gestor-horarios",
         focus: "Business Application",

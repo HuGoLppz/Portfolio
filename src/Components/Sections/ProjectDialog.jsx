@@ -4,8 +4,9 @@ import Icon from "../Common/Icon";
 import { lockScroll } from "../../smoothScroll.js";
 import fintrack from "../../assets/projects/fintrack.webp";
 import gestorHorarios from "../../assets/projects/gestor-horarios.webp";
+import insightflow from "../../assets/projects/insightflow.webp";
 
-const SHOTS = { fintrack, "gestor-horarios": gestorHorarios };
+const SHOTS = { insightflow, fintrack, "gestor-horarios": gestorHorarios };
 
 // Called before the window can open, so the screenshot unfolds with the rest
 // instead of popping in when it finishes loading.
