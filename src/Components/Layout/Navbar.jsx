@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import Icon from "../Common/Icon";
+import { lockScroll } from "../../smoothScroll.js";
 const Navbar = ({ content, locale, theme, toggleTheme, toggleLocale }) => {
   const { navigation, profile, sections } = content;
   const [open, setOpen] = useState(false);
@@ -67,6 +68,7 @@ const Navbar = ({ content, locale, theme, toggleTheme, toggleLocale }) => {
 
   useEffect(() => {
     document.body.classList.toggle("is-locked", open);
+    lockScroll(open);
 
     const onKey = (event) => {
       if (event.key === "Escape") {
@@ -142,7 +144,7 @@ const Navbar = ({ content, locale, theme, toggleTheme, toggleLocale }) => {
       </nav>
 
       {open && (
-        <div className="drawer" id="menu-movil">
+        <div className="drawer" id="menu-movil" data-lenis-prevent>
           {sections.map((section) => (
             <a
               key={section.id}

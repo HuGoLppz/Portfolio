@@ -11,6 +11,7 @@ import Contact from "./Components/Sections/Contact.jsx";
 import Footer from "./Components/Layout/Footer.jsx";
 import TopoField from "./Components/Background/TopoField.jsx";
 import { DEFAULT_LOCALE, getPortfolio } from "./Data/portfolio.js";
+import { scrollToElement } from "./smoothScroll.js";
 
 function App() {
   // index.html already resolved the saved or system theme before first paint.
@@ -97,8 +98,7 @@ function App() {
     const scrollToId = (id) => {
       const target = id && document.getElementById(id);
       if (!target) return false;
-      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      scrollToElement(target);
       return true;
     };
 
@@ -122,7 +122,8 @@ function App() {
       if (!window.location.hash) return;
       const id = decodeURIComponent(window.location.hash.slice(1));
       history.replaceState(null, "", window.location.pathname + window.location.search);
-      document.getElementById(id)?.scrollIntoView({ block: "start" });
+      const target = document.getElementById(id);
+      if (target) scrollToElement(target);
     };
     consumeHash();
     window.addEventListener("hashchange", consumeHash);

@@ -4,6 +4,7 @@ import Icon from "../Common/Icon";
 import { CONTACT } from "../../Data/portfolio";
 import Character3D from "./Character3D";
 import SplitWords from "../Common/SplitWords";
+import { onScroll } from "../../smoothScroll.js";
 
 const isPlaceholder = (value) => !value || value.trim().startsWith("[");
 
@@ -50,12 +51,12 @@ const Hero = ({ content, onCharacterReady }) => {
     };
 
     refresh();
-    window.addEventListener("scroll", update, { passive: true });
+    const offScroll = onScroll(update);
     window.addEventListener("resize", refresh);
     document.fonts?.ready.then(refresh);
 
     return () => {
-      window.removeEventListener("scroll", update);
+      offScroll();
       window.removeEventListener("resize", refresh);
       name.style.cssText = "";
       brand.style.cssText = "";

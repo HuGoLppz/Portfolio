@@ -102,7 +102,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 1rem);
   -webkit-text-size-adjust: 100%;
 }
@@ -2020,10 +2019,6 @@ a.contact__card:hover .contact__ico {
 @media (prefers-reduced-motion: reduce) {
   .hero__character {
     animation: none;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 
   *,
