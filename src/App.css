@@ -1641,8 +1641,28 @@ main,
   color: var(--muted);
 }
 
-/* Project window: a framed sheet that unfolds like the contact CTA. The head
-   and the foot stay in place and only the middle scrolls. */
+/* Project window. A gold line grows from the centre and, once complete, splits
+   in two: the halves ride the edges while the sheet opens up and down, and end
+   as its corner marks. The head and the foot stay in place and only the middle
+   scrolls. */
+@property --pwin-side {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --pwin-gap {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --pwin-line {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 18px;
+}
+
 .pwin {
   --tick: var(--gold-fill);
   width: min(66rem, 100vw - 2.5rem);
@@ -1795,12 +1815,39 @@ main,
   color: var(--muted);
 }
 
-/* Transitions, not keyframes: closing halfway through folds the sheet back from
-   wherever it is. */
+/* Transitions, not keyframes: closing halfway through goes back from wherever
+   the sheet is. */
 @media (prefers-reduced-motion: no-preference) {
   .pwin {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 1.1s var(--ease-out);
+    /* Never thinner than the line itself. */
+    clip-path: inset(min(var(--pwin-gap), 50% - 1px) var(--pwin-side));
+    transition:
+      --pwin-side 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      --pwin-gap 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+      --pwin-line 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.8s;
+  }
+
+  .pwin::before,
+  .pwin::after {
+    --pwin-gap: inherit;
+    --pwin-line: inherit;
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: var(--pwin-line);
+    height: 2px;
+    background: var(--tick);
+    pointer-events: none;
+  }
+
+  .pwin::before {
+    top: var(--pwin-gap);
+    left: 0;
+  }
+
+  .pwin::after {
+    right: 0;
+    bottom: var(--pwin-gap);
   }
 
   .pwin::backdrop {
@@ -1809,7 +1856,9 @@ main,
 
   @starting-style {
     .pwin[open] {
-      clip-path: inset(0 0 100% 0);
+      --pwin-side: 50%;
+      --pwin-gap: 50%;
+      --pwin-line: 100%;
     }
 
     .pwin[open]::backdrop {
@@ -1818,25 +1867,34 @@ main,
   }
 
   .pwin > * {
-    animation: rise-sm 0.85s var(--ease-out) 160ms backwards;
+    animation: rise-sm 0.85s var(--ease-out) 560ms backwards;
   }
 
   .pwin > :nth-child(2) {
-    animation-delay: 240ms;
+    animation-delay: 620ms;
   }
 
   .pwin > :nth-child(3) {
-    animation-delay: 340ms;
+    animation-delay: 700ms;
   }
 
   .pwin.is-closing {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+    --pwin-side: 50%;
+    --pwin-gap: 50%;
+    --pwin-line: 100%;
+    transition:
+      --pwin-line 0.2s ease-out,
+      --pwin-gap 0.38s cubic-bezier(0.65, 0, 0.35, 1),
+      --pwin-side 0.26s cubic-bezier(0.65, 0, 0.35, 1) 0.36s;
   }
 
   .pwin.is-closing::backdrop {
     opacity: 0;
-    transition-duration: 0.45s;
+    transition: opacity 0.45s ease 0.17s;
+  }
+
+  html:has(.pwin.is-closing) {
+    transition-delay: 0.17s;
   }
 }
 
