@@ -13,7 +13,7 @@ const pickModelUrl = () =>
     ? mobileModelUrl
     : desktopModelUrl;
 
-const ENV_INTENSITY = { skin: 0.3, eyes: 1.2, hair: 0.55, hair_fibers: 0.5, brow_hair: 0.5 };
+const ENV_INTENSITY = { skin: 0.3, eyes: 1.2, hair: 0.55 };
 
 const prepare = (gltf, envTexture) => {
   const scene = gltf.scene;
@@ -252,7 +252,8 @@ const Character3D = ({ onReady }) => {
         host.style.opacity = (1 - travel.k * 0.55).toFixed(3);
         const tx = travel.x - travel.w0 / 2;
         host.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) scale(${travel.s.toFixed(4)})`;
-      } else if (!visible) {
+      } else if (!visible && !announce) {
+        // The first frame is drawn even off screen: the boot loader waits for it.
         return;
       }
 
