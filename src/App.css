@@ -712,30 +712,21 @@ main,
   line-height: 1.35;
 }
 
+/* The character leaves the hero and walks with the scroll. Character3D sets the
+   transform; it sits between the field and the content. Wide screens only:
+   Character.jsx does not render it on narrow ones. */
 .hero__character {
-  position: absolute;
-  right: clamp(0%, 6vw, 12%);
+  position: fixed;
+  left: 0;
   bottom: 0;
-  height: 100%;
+  z-index: 0;
+  height: 100vh;
   aspect-ratio: 1024 / 1536;
+  transform-origin: 50% 100%;
+  will-change: transform;
   pointer-events: none;
   user-select: none;
   animation: fade 1.6s ease 0.6s backwards;
-}
-
-/* Wide screens: the character leaves the hero and walks with the scroll.
-   Character3D sets the transform; it sits between the field and the content. */
-@media (min-width: 961px) {
-  .hero__character {
-    position: fixed;
-    left: 0;
-    right: auto;
-    bottom: 0;
-    z-index: 0;
-    height: 100vh;
-    transform-origin: 50% 100%;
-    will-change: transform;
-  }
 }
 
 .hero__character canvas {
@@ -2071,23 +2062,6 @@ a.contact__card:hover .contact__ico {
     align-items: start;
   }
 
-  /* Narrow screens: the text spans the full width, so the character can't
-     stand behind it. It moves into the flow, after the profile card, with
-     its feet on the hero's bottom edge. */
-  .hero {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero__character {
-    position: relative;
-    order: 1;
-    right: auto;
-    width: min(78%, 20rem);
-    height: auto;
-    margin: 2rem auto -3.5rem;
-  }
-
   .hero__intro {
     max-width: 38rem;
   }
@@ -2149,10 +2123,6 @@ a.contact__card:hover .contact__ico {
   .hero {
     padding-top: calc(var(--nav-h) + 2rem);
     padding-bottom: 3rem;
-  }
-
-  .hero__character {
-    margin-bottom: -3rem;
   }
 
   .hero__name {

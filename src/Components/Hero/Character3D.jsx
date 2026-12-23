@@ -9,7 +9,7 @@ import { createStudioEnvironment } from "./studioEnvironment.js";
 const MODEL_HEIGHT = 6.2;
 
 const pickModelUrl = () =>
-  window.matchMedia?.("(max-width: 820px), (pointer: coarse)").matches
+  window.matchMedia("(pointer: coarse)").matches
     ? mobileModelUrl
     : desktopModelUrl;
 
@@ -120,11 +120,10 @@ const Character3D = ({ onReady }) => {
     const headPos = new THREE.Vector3();
     const pointer = { x: 0, y: 0, seen: false };
 
-    // Travel: on wide screens the host is position: fixed (see App.css). It
+    // Travel: the host is position: fixed (see App.css). It
     // starts beside the hero and, once the hero scrolls away, shrinks and
     // stays parked at the bottom-left of the content.
     const travel = {
-      on: false,
       vw: 0,
       vh: 0,
       w0: 0,
@@ -140,13 +139,6 @@ const Character3D = ({ onReady }) => {
     const measureTravel = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      travel.on = getComputedStyle(host).position === "fixed";
-      if (!travel.on) {
-        host.style.transform = "";
-        host.style.opacity = "";
-        travel.yaw = 0;
-        return;
-      }
       const w0 = host.clientWidth;
       const y = window.scrollY;
       const sections = [...document.querySelectorAll("main > section")];
@@ -207,28 +199,13 @@ const Character3D = ({ onReady }) => {
         return;
       }
       headPos.set(0, 5.4, 0.4).project(camera);
-      let hx;
-      let hy;
-      if (travel.on) {
-        const w = travel.w0 * travel.s;
-        const h = travel.vh * travel.s;
-        hx = travel.x - w / 2 + ((headPos.x + 1) / 2) * w;
-        hy = travel.vh - h + ((1 - headPos.y) / 2) * h;
-      } else {
-        const rect = host.getBoundingClientRect();
-        if (!rect.width) return;
-        hx = rect.left + ((headPos.x + 1) / 2) * rect.width;
-        hy = rect.top + ((1 - headPos.y) / 2) * rect.height;
-      }
+      const w = travel.w0 * travel.s;
+      const h = travel.vh * travel.s;
+      const hx = travel.x - w / 2 + ((headPos.x + 1) / 2) * w;
+      const hy = travel.vh - h + ((1 - headPos.y) / 2) * h;
       target.x = THREE.MathUtils.clamp((pointer.x - hx) / (window.innerWidth * 0.45), -1, 1);
       target.y = THREE.MathUtils.clamp((pointer.y - hy) / (window.innerHeight * 0.45), -1, 1);
     };
-
-    let visible = true;
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
-    io.observe(host);
 
     const clock = new THREE.Clock();
     let frame = 0;
@@ -239,23 +216,17 @@ const Character3D = ({ onReady }) => {
       const t = clock.elapsedTime;
       if (document.hidden) return;
 
-      if (travel.on) {
-        const goal = spotAt();
-        const still = reduced.matches;
-        const k = still ? 1 : 1 - Math.pow(0.02, dt);
-        travel.x += (goal.x - travel.x) * k;
-        travel.s += (goal.s - travel.s) * k;
-        // Once past the hero: turned to the right and see-through, so the
-        // section text reads over it. Both follow the same damped progress.
-        travel.k += (goal.k - travel.k) * k;
-        travel.yaw = travel.k * 0.5;
-        host.style.opacity = (1 - travel.k * 0.55).toFixed(3);
-        const tx = travel.x - travel.w0 / 2;
-        host.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) scale(${travel.s.toFixed(4)})`;
-      } else if (!visible && !announce) {
-        // The first frame is drawn even off screen: the boot loader waits for it.
-        return;
-      }
+      const goal = spotAt();
+      const follow = reduced.matches ? 1 : 1 - Math.pow(0.02, dt);
+      travel.x += (goal.x - travel.x) * follow;
+      travel.s += (goal.s - travel.s) * follow;
+      // Once past the hero: turned to the right and see-through, so the
+      // section text reads over it. Both follow the same damped progress.
+      travel.k += (goal.k - travel.k) * follow;
+      travel.yaw = travel.k * 0.5;
+      host.style.opacity = (1 - travel.k * 0.55).toFixed(3);
+      const tx = travel.x - travel.w0 / 2;
+      host.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) scale(${travel.s.toFixed(4)})`;
 
       aimAtPointer();
       const k = 1 - Math.exp(-dt * 7);
@@ -285,7 +256,6 @@ const Character3D = ({ onReady }) => {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      io.disconnect();
       travelObserver.disconnect();
       window.removeEventListener("resize", measureTravel);
       window.removeEventListener("pointermove", onPointer);

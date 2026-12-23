@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import Icon from "../Common/Icon";
 import { CONTACT } from "../../Data/portfolio";
-import Character3D from "./Character3D";
+import Character from "./Character";
 import SplitWords from "../Common/SplitWords";
 import { onScroll } from "../../smoothScroll.js";
 
@@ -65,7 +65,7 @@ const Hero = ({ content, onCharacterReady }) => {
 
   return (
     <section className="hero" id="inicio">
-      <Character3D onReady={onCharacterReady} />
+      <Character onReady={onCharacterReady} />
 
       <div className="wrap hero__grid">
         <div>
